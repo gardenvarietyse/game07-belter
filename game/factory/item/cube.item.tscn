@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvl82j50uib67"]
+
+[ext_resource type="Material" uid="uid://kmpcs4g37p7e" path="res://game/factory/item/test_item.material.tres" id="1_kombn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ye4n1"]
+size = Vector3(0.75, 0.75, 0.75)
+
+[node name="CubeItem" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+material_override = ExtResource("1_kombn")
+mesh = SubResource("BoxMesh_ye4n1")
