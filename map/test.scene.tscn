@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=26 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -14,6 +14,7 @@
 [ext_resource type="ArrayMesh" uid="uid://7h13ignvdrjq" path="res://game/belt/belt_mesh_belt_top_straight_1m.res" id="10_wig55"]
 [ext_resource type="Script" uid="uid://b53fm0vvgbhds" path="res://game/belt/material/belt_animator.gd" id="11_wig55"]
 [ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
+[ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/factory/belt.gd" id="15_ip1ob"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.175904, 0), 0.0, 0.0, 0, 0, Vector2(0.250602, 0.478321), 0.355496, 0.355496, 0, 0, Vector2(0.46747, 1), 0.0, 0.0, 0, 0, Vector2(0.624096, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -209,3 +210,8 @@ mesh = SubResource("CapsuleMesh_hf5nt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.329394, -1.5)
 material_override = ExtResource("14_ojj0y")
 mesh = SubResource("BoxMesh_kq5cn")
+
+[node name="Belt" type="Node3D" parent="."]
+script = ExtResource("15_ip1ob")
+length = 3.0
+metadata/_custom_type_script = "uid://cxaet3e6qeps6"
