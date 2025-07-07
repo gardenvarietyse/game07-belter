@@ -1,0 +1,11 @@
+# godot
+.godot/
+/android/
+
+# exported assets
+*.glb
+
+# blender extra saves
+*.blend1
+*.blend2
+*.blend3
