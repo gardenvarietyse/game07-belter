@@ -9,8 +9,8 @@ const SECONDS_PER_HOUR: float = 3600.0
 @export var simulate_in_editor: bool = false
 
 @export_group("Time settings")
-@export var longitude: float = 0.0
 @export var latitude: float = 0.0
+@export var longitude: float = 0.0
 @export var time_scale: float = 1.0
 
 @export_group("Environment settings")

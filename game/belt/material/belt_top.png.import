@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2g66bqanf7oe"
-path.s3tc="res://.godot/imported/belt_frame.png-f34b9911c9e210d39caae27ddbea91e0.s3tc.ctex"
+uid="uid://d0anldttw2ke6"
+path="res://.godot/imported/belt_top.png-fadb1e15ee9bfb5e82d85aba2e2b63de.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://belter/material/belt_frame.png"
-dest_files=["res://.godot/imported/belt_frame.png-f34b9911c9e210d39caae27ddbea91e0.s3tc.ctex"]
+source_file="res://game/belt/material/belt_top.png"
+dest_files=["res://.godot/imported/belt_top.png-fadb1e15ee9bfb5e82d85aba2e2b63de.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

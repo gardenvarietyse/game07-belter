@@ -1,7 +1,8 @@
 [gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://opce1q8db1n5"]
 
-[ext_resource type="Texture2D" uid="uid://b2g66bqanf7oe" path="res://belter/material/belt_frame.png" id="1_atql1"]
+[ext_resource type="Texture2D" uid="uid://b2g66bqanf7oe" path="res://game/belt/material/belt_frame.png" id="1_atql1"]
 
 [resource]
 albedo_texture = ExtResource("1_atql1")
 metallic_specular = 0.0
+texture_filter = 2

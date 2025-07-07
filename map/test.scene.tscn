@@ -1,3 +1,211 @@
-[gd_scene format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=25 format=3 uid="uid://bdks4jtvrl2jm"]
+
+[ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
+[ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
+[ext_resource type="Gradient" uid="uid://d14nvvgn8hxga" path="res://map/material/sun.gradient.tres" id="2_j15nh"]
+[ext_resource type="Script" uid="uid://bta1hjqnqrw3n" path="res://code/character/character_controller.gd" id="4_5y3ip"]
+[ext_resource type="Script" uid="uid://bmf8xo86gxljf" path="res://code/character/mouselook.gd" id="5_hf5nt"]
+[ext_resource type="Script" uid="uid://f2xbqgixx5jw" path="res://code/character/character_controller_settings.gd" id="5_pf4ab"]
+[ext_resource type="ArrayMesh" uid="uid://s3myymqf3jv1" path="res://game/belt/belt_mesh_belt_straight_1m.res" id="7_pf4ab"]
+[ext_resource type="Material" uid="uid://opce1q8db1n5" path="res://game/belt/material/belt_frame.material.tres" id="7_y2gqy"]
+[ext_resource type="ArrayMesh" uid="uid://cvdl0pi0bjn2v" path="res://game/belt/belt_mesh_belt_right_1m.res" id="8_pdtrp"]
+[ext_resource type="Material" uid="uid://c0m4a2gnns0ib" path="res://game/belt/material/belt_top.material.tres" id="9_1mk5u"]
+[ext_resource type="ArrayMesh" uid="uid://bjctmqitdv2ng" path="res://game/belt/belt_mesh_belt_top_right_1m.res" id="9_kq5cn"]
+[ext_resource type="ArrayMesh" uid="uid://7h13ignvdrjq" path="res://game/belt/belt_mesh_belt_top_straight_1m.res" id="10_wig55"]
+[ext_resource type="Script" uid="uid://b53fm0vvgbhds" path="res://game/belt/material/belt_animator.gd" id="11_wig55"]
+[ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
+
+[sub_resource type="Curve" id="Curve_2u3vr"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.175904, 0), 0.0, 0.0, 0, 0, Vector2(0.250602, 0.478321), 0.355496, 0.355496, 0, 0, Vector2(0.46747, 1), 0.0, 0.0, 0, 0, Vector2(0.624096, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="Gradient" id="Gradient_5y3ip"]
+offsets = PackedFloat32Array(0, 0.2, 0.395887, 0.650386, 0.902314, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.14219, 0.156127, 0.410448, 1, 0, 0.6, 0.858824, 1, 0, 0.6, 0.858824, 1, 0.141176, 0.156863, 0.411765, 1, 0, 0, 0, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hf5nt"]
+sky_top_color = Color(0.0454063, 0.458256, 0.715642, 1)
+
+[sub_resource type="Sky" id="Sky_pf4ab"]
+sky_material = SubResource("ProceduralSkyMaterial_hf5nt")
+
+[sub_resource type="Environment" id="Environment_j15nh"]
+background_mode = 2
+background_energy_multiplier = 0.659407
+sky = SubResource("Sky_pf4ab")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cobcw"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cobcw"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="Resource" id="Resource_y2gqy"]
+script = ExtResource("5_pf4ab")
+initial_state = 1
+width = 0.8
+height = 1.8
+eye_height = 0.9
+acceleration = 10.0
+walk_speed = 7.0
+can_run = true
+run_speed = 12.0
+can_crouch = true
+crouch_height = 1.0
+crouch_speed = 3.0
+jump_height = 2.0
+gravity_factor = 1.0
+air_control = 0.1
+variable_jump_cut = 1.0
+can_fly = true
+fly_speed = 10.0
+metadata/_custom_type_script = "uid://f2xbqgixx5jw"
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hf5nt"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_kq5cn"]
+size = Vector3(3, 1, 3)
 
 [node name="test" type="Node3D"]
+
+[node name="belt_animator" type="Node" parent="."]
+script = ExtResource("11_wig55")
+meters_per_second = 0.5
+belt_material = ExtResource("9_1mk5u")
+
+[node name="environment" type="Node" parent="."]
+
+[node name="DayNightCycle" type="Node3D" parent="environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 604.004, 0)
+script = ExtResource("1_fijog")
+time_of_day = 8.0
+latitude = 8.79
+longitude = 2.55
+time_scale = 50.0
+sun_color = ExtResource("2_j15nh")
+light_intensity = SubResource("Curve_2u3vr")
+sky_color = SubResource("Gradient_5y3ip")
+metadata/_custom_type_script = "uid://cv14uh80gawue"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="environment/DayNightCycle"]
+transform = Transform3D(0.501687, 0.350559, -0.790834, 0, 0.914207, 0.405247, 0.865049, -0.203307, 0.458645, 0, 0, 0)
+light_color = Color(0.910405, 0.761412, 0.58991, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="environment/DayNightCycle"]
+environment = SubResource("Environment_j15nh")
+
+[node name="ground" type="StaticBody3D" parent="environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="environment/ground"]
+shape = SubResource("BoxShape3D_cobcw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="environment/ground"]
+material_override = ExtResource("1_e2ydu")
+mesh = SubResource("BoxMesh_cobcw")
+
+[node name="belt_test" type="Node" parent="."]
+
+[node name="belt_1m_000" type="Node3D" parent="belt_test"]
+
+[node name="root" type="Node3D" parent="belt_test/belt_1m_000"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_000/root"]
+material_override = ExtResource("7_y2gqy")
+mesh = ExtResource("7_pf4ab")
+skeleton = NodePath("../..")
+
+[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_000/root"]
+material_override = ExtResource("9_1mk5u")
+mesh = ExtResource("10_wig55")
+skeleton = NodePath("../..")
+
+[node name="belt_1m_001" type="Node3D" parent="belt_test"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="root" type="Node3D" parent="belt_test/belt_1m_001"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_001/root"]
+material_override = ExtResource("7_y2gqy")
+mesh = ExtResource("7_pf4ab")
+skeleton = NodePath("../..")
+
+[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_001/root"]
+material_override = ExtResource("9_1mk5u")
+mesh = ExtResource("10_wig55")
+skeleton = NodePath("../..")
+
+[node name="belt_corner_1m_000" type="Node3D" parent="belt_test"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="root" type="Node3D" parent="belt_test/belt_corner_1m_000"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="frame" type="MeshInstance3D" parent="belt_test/belt_corner_1m_000/root"]
+material_override = ExtResource("7_y2gqy")
+mesh = ExtResource("8_pdtrp")
+skeleton = NodePath("../..")
+
+[node name="belt" type="MeshInstance3D" parent="belt_test/belt_corner_1m_000/root"]
+material_override = ExtResource("9_1mk5u")
+mesh = ExtResource("9_kq5cn")
+skeleton = NodePath("../..")
+
+[node name="belt_1m_002" type="Node3D" parent="belt_test"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2)
+
+[node name="root" type="Node3D" parent="belt_test/belt_1m_002"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.5, 0, -0.5)
+
+[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_002/root"]
+material_override = ExtResource("7_y2gqy")
+mesh = ExtResource("7_pf4ab")
+skeleton = NodePath("../..")
+
+[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_002/root"]
+material_override = ExtResource("9_1mk5u")
+mesh = ExtResource("10_wig55")
+skeleton = NodePath("../..")
+
+[node name="belt_1m_003" type="Node3D" parent="belt_test"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+
+[node name="root" type="Node3D" parent="belt_test/belt_1m_003"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.5, 0, -0.5)
+
+[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_003/root"]
+material_override = ExtResource("7_y2gqy")
+mesh = ExtResource("7_pf4ab")
+skeleton = NodePath("../..")
+
+[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_003/root"]
+material_override = ExtResource("9_1mk5u")
+mesh = ExtResource("10_wig55")
+skeleton = NodePath("../..")
+
+[node name="player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1)
+script = ExtResource("4_5y3ip")
+settings = SubResource("Resource_y2gqy")
+metadata/_custom_type_script = "uid://bta1hjqnqrw3n"
+
+[node name="MouseLook" type="Node3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.71, 0)
+script = ExtResource("5_hf5nt")
+metadata/_custom_type_script = "uid://bmf8xo86gxljf"
+
+[node name="Camera3D" type="Camera3D" parent="player/MouseLook"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90175, 0)
+mesh = SubResource("CapsuleMesh_hf5nt")
+
+[node name="marker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.329394, -1.5)
+material_override = ExtResource("14_ojj0y")
+mesh = SubResource("BoxMesh_kq5cn")
