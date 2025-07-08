@@ -213,6 +213,7 @@ func set_crouch(crouched: bool) -> void:
     is_running = false
 
 func jump() -> void:
+  set_crouch(false)
   velocity.y = sqrt(-2 * GRAVITY * settings.gravity_factor * settings.jump_height)
   state = ControllerState.InAir
   jumped.emit()

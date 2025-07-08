@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://djiybgtyn0gj8"]
+
+[ext_resource type="Material" uid="uid://opce1q8db1n5" path="res://game/belt/material/belt_frame.material.tres" id="1_l56ku"]
+[ext_resource type="ArrayMesh" uid="uid://s3myymqf3jv1" path="res://game/belt/belt_mesh_belt_straight_1m.res" id="2_h71w5"]
+[ext_resource type="Material" uid="uid://c0m4a2gnns0ib" path="res://game/belt/material/belt_top.material.tres" id="3_uq236"]
+[ext_resource type="ArrayMesh" uid="uid://7h13ignvdrjq" path="res://game/belt/belt_mesh_belt_top_straight_1m.res" id="4_eqbn7"]
+
+[node name="BeltStraightTier1" type="Node3D"]
+
+[node name="root" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="frame" type="MeshInstance3D" parent="root"]
+material_override = ExtResource("1_l56ku")
+mesh = ExtResource("2_h71w5")
+skeleton = NodePath("../..")
+
+[node name="belt" type="MeshInstance3D" parent="root"]
+material_override = ExtResource("3_uq236")
+mesh = ExtResource("4_eqbn7")
+skeleton = NodePath("../..")

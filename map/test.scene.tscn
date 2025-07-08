@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=27 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://b53fm0vvgbhds" path="res://game/belt/material/belt_animator.gd" id="11_wig55"]
 [ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
 [ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/factory/belt.gd" id="15_ip1ob"]
+[ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="16_atndi"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.175904, 0), 0.0, 0.0, 0, 0, Vector2(0.250602, 0.478321), 0.355496, 0.355496, 0, 0, Vector2(0.46747, 1), 0.0, 0.0, 0, 0, Vector2(0.624096, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -41,6 +42,9 @@ size = Vector3(100, 1, 100)
 [sub_resource type="BoxMesh" id="BoxMesh_cobcw"]
 size = Vector3(100, 1, 100)
 
+[sub_resource type="BoxMesh" id="BoxMesh_kq5cn"]
+size = Vector3(3, 1, 3)
+
 [sub_resource type="Resource" id="Resource_y2gqy"]
 script = ExtResource("5_pf4ab")
 initial_state = 1
@@ -53,10 +57,10 @@ can_run = true
 run_speed = 12.0
 can_crouch = true
 crouch_height = 1.0
-crouch_speed = 3.0
+crouch_speed = 1.5
 jump_height = 2.0
 gravity_factor = 1.0
-air_control = 0.1
+air_control = 0.01
 variable_jump_cut = 1.0
 can_fly = true
 fly_speed = 10.0
@@ -65,9 +69,6 @@ metadata/_custom_type_script = "uid://f2xbqgixx5jw"
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hf5nt"]
 radius = 0.4
 height = 1.8
-
-[sub_resource type="BoxMesh" id="BoxMesh_kq5cn"]
-size = Vector3(3, 1, 3)
 
 [node name="test" type="Node3D"]
 
@@ -108,7 +109,14 @@ shape = SubResource("BoxShape3D_cobcw")
 material_override = ExtResource("1_e2ydu")
 mesh = SubResource("BoxMesh_cobcw")
 
-[node name="belt_test" type="Node" parent="."]
+[node name="belt_test" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, 0)
+
+[node name="marker" type="MeshInstance3D" parent="belt_test"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.329394, -1.5)
+material_override = ExtResource("14_ojj0y")
+mesh = SubResource("BoxMesh_kq5cn")
+skeleton = NodePath("../..")
 
 [node name="belt_1m_000" type="Node3D" parent="belt_test"]
 
@@ -206,12 +214,11 @@ metadata/_custom_type_script = "uid://bmf8xo86gxljf"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90175, 0)
 mesh = SubResource("CapsuleMesh_hf5nt")
 
-[node name="marker" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.329394, -1.5)
-material_override = ExtResource("14_ojj0y")
-mesh = SubResource("BoxMesh_kq5cn")
-
 [node name="Belt" type="Node3D" parent="."]
 script = ExtResource("15_ip1ob")
-length = 3.0
+length = 10.0
 metadata/_custom_type_script = "uid://cxaet3e6qeps6"
+
+[node name="BeltRenderer" type="Node3D" parent="Belt"]
+script = ExtResource("16_atndi")
+metadata/_custom_type_script = "uid://ck54r48e05h8o"

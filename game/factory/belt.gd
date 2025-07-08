@@ -5,23 +5,25 @@ extends Node3D
 const ITEMS_PER_SECOND: float = 1.0
 
 @export var length: float = 1.0
+var points: Array[Vector3i] = []
 
 # format: { item: ItemResource, age: float }
 var items: Array[Dictionary] = []
 
-static func make_belt(points: Array[Vector3i]) -> Belt:
-  if points.size() < 2:
-    push_error("Belt must have at least two points")
+static func make_belt(_points: Array[Vector3i]) -> Belt:
+  if _points.size() < 2:
+    push_error("Belt must have at least two _points")
     return null
 
   var belt: Belt = Belt.new()
 
   var belt_length: float = 0.0
-  for i in range(points.size() - 1):
-    var start: Vector3i = points[i]
-    var end: Vector3i = points[i + 1]
+  for i in range(_points.size() - 1):
+    var start: Vector3i = _points[i]
+    var end: Vector3i = _points[i + 1]
     belt_length += start.distance_to(end)
 
+  belt.points = _points.duplicate()
   belt.length = belt_length
 
   return belt
@@ -47,19 +49,22 @@ func push_item(new_item: ItemResource) -> bool:
   return true
 
 func _ready() -> void:
-  items.append({
+  points = [
+    Vector3i(
+      int(transform.origin.x),
+      int(transform.origin.y),
+      int(transform.origin.z)
+    ),
+    Vector3i(
+      int(transform.origin.x) + int(length),
+      int(transform.origin.y),
+      int(transform.origin.z)
+    ),
+  ]
+
+  items.insert(0, {
     "item": ItemResource.new(),
     "age": 0.0
-  })
-
-  items.append({
-    "item": ItemResource.new(),
-    "age": 1.0
-  })
-
-  items.append({
-    "item": ItemResource.new(),
-    "age": 2.0
   })
 
 func _process(delta: float) -> void:
