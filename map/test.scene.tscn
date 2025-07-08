@@ -198,7 +198,7 @@ mesh = ExtResource("10_wig55")
 skeleton = NodePath("../..")
 
 [node name="player" type="CharacterBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, -1)
 script = ExtResource("4_5y3ip")
 settings = SubResource("Resource_y2gqy")
 metadata/_custom_type_script = "uid://bta1hjqnqrw3n"

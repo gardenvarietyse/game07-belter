@@ -20,7 +20,7 @@ func _process(_delta: float) -> void:
     return
 
   update_items()
-       
+
 func create_children() -> void:
   for item in belt.items:
     var item_instance: Node3D = PINK_CUBE.instantiate()
@@ -35,7 +35,6 @@ func update_items() -> void:
   var item_nodes = NodeTools.find_all(self, func(child): return child.is_in_group("belt_item"))
   if item_nodes.size() != belt.items.size():
     # clear all children
-    print("clearing children")
     for item_node in item_nodes:
       remove_child(item_node)
       item_node.queue_free()
@@ -72,4 +71,5 @@ func init() -> void:
       piece.transform.origin = Vector3(x, y, z - j)
       add_child(piece)
 
+  create_children()
   belt_ready = true

@@ -2,7 +2,7 @@ class_name BeltAnimator
 extends Node
 
 # todo: belt tiers
-@export var meters_per_second: float = 1.0
+@export var meters_per_second: float = 1
 @export var belt_material: BaseMaterial3D
 
 func _process(delta: float) -> void:

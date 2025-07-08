@@ -2,7 +2,7 @@ class_name Belt
 extends Node3D
 
 # todo: belt tiers
-const ITEMS_PER_SECOND: float = 1.0
+const ITEMS_PER_SECOND: float = 0.5
 
 @export var length: float = 1.0
 var points: Array[Vector3i] = []
