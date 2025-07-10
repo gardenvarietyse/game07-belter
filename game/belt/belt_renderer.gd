@@ -33,8 +33,22 @@ func create_children() -> void:
     item_instance.add_to_group("belt_item")
     add_child(item_instance)
 
+    var label_instance: Label3D = Label3D.new()
+    label_instance.text = "%d" % item_data.index
+    label_instance.position = item_instance.position
+    label_instance.position.y += 1.5
+    label_instance.add_to_group("belt_label")
+    add_child(label_instance)
+
 func update_items() -> void:
   # naive shit for now
+  var label_nodes = NodeTools.find_all(self, func(child): return child.is_in_group("belt_label"))
+
+  if label_nodes.size() != belt.items.size():
+    for label_node in label_nodes:
+      remove_child(label_node)
+      label_node.queue_free()
+
   var item_nodes = NodeTools.find_all(self, func(child): return child.is_in_group("belt_item"))
   if item_nodes.size() != belt.items.size():
     # clear all children
@@ -47,9 +61,11 @@ func update_items() -> void:
     for i in range(belt.items.size()):
       var item = belt.items[i]
       var child = item_nodes[i] as Node3D
+      var label = label_nodes[i] as Label3D
 
       var progress = item.age / belt.belt_length
       child.position.z = - progress * belt.belt_length
+      label.position.z = - progress * belt.belt_length
   
 func init() -> void:
   if not belt.points or belt.points.size() < 2:

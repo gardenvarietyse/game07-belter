@@ -38,7 +38,7 @@ static func perform_recipe(recipe: RecipeResource, output: Array[ItemResource], 
   var produced := recipe.produces.duplicate()
   for item in produced:
     if not item:
-      push_error("Produced item is null; partial production applied")
+      push_error("Produced item is null; partial output applied")
       continue
 
     output.append(item)

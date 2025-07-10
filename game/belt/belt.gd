@@ -3,7 +3,7 @@ extends Node3D
 
 # todo: belt tiers
 const ITEMS_PER_SECOND: float = 0.5
-const MIN_ITEM_SPACE: float = 0.5
+const ITEM_SIZE: float = 0.5
 
 @export var target: Node3D
 
@@ -37,11 +37,11 @@ static func make_belt(_points: Array[Vector3i]) -> Belt:
 #
 
 func can_push_item() -> bool:
-  if items.size() > 0 and items[items.size() - 1].age - MIN_ITEM_SPACE < MIN_ITEM_SPACE:
+  if items.size() > 0 and items[items.size() - 1].age - ITEM_SIZE < ITEM_SIZE:
     # no space at start of belt
     return false
 
-  if items.size() == belt_length / MIN_ITEM_SPACE + 1:
+  if items.size() == belt_length / ITEM_SIZE + 1:
     # belt is full, cannot push new item
     # todo: probably not needed, condition above covers it
     return false
@@ -56,9 +56,10 @@ func push_item(new_item: ItemResource) -> bool:
   if not can_push_item():
     return false
 
-  items.append({
+  items.insert(items.size(), {
     "item": new_item,
-    "age": 0.0
+    "age": 0.0,
+    "index": items.size(),
   })
 
   return true
@@ -109,23 +110,13 @@ func _process(delta: float) -> void:
     Factory.transfer_item(self, target)
 
   var age_delta: float = delta * ITEMS_PER_SECOND
-  var previous_item: Variant = null
-  var max_age: float = belt_length
+  var previous_item_data: Variant = null
 
-  for i in range(items.size(), 0, -1):
-    if previous_item != null:
-      max_age = previous_item.age - MIN_ITEM_SPACE
-    else:
-      max_age = belt_length
+  for i in range(items.size()):
+    var item_data: Dictionary = items[i]
 
-    var item: Dictionary = items[i - 1]
-    item.age = min(item.age + age_delta, max_age)
+    item_data.age = min(belt_length, item_data.age + age_delta)
+    if previous_item_data:
+      item_data.age = min(previous_item_data.age - ITEM_SIZE, item_data.age)
 
-    if item.age < 0:
-      print("Item age is negative")
-      print(item.age)
-      print("vs previous")
-      print(previous_item.age)
-      print("")
-
-    previous_item = item
+    previous_item_data = item_data
