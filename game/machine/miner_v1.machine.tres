@@ -8,5 +8,5 @@ script = ExtResource("1_d4r16")
 name = "Miner v1"
 description = "Produces cronch at 0.5/s"
 recipe = ExtResource("1_hdduu")
-production_time = 2.0
+production_time = 0.5
 metadata/_custom_type_script = "uid://cupv4b1j2ixye"

@@ -85,7 +85,6 @@ static func transfer_item(source: Node3D, target: Node3D) -> bool:
     return false
 
   if not target.push_item(item):
-    push_error("target machine rejected item")
     return false
 
   return true

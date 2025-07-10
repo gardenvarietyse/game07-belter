@@ -37,11 +37,11 @@ static func make_belt(_points: Array[Vector3i]) -> Belt:
 #
 
 func can_push_item() -> bool:
-  if items.size() > 0 and items[items.size() - 1].age < MIN_ITEM_SPACE:
+  if items.size() > 0 and items[items.size() - 1].age - MIN_ITEM_SPACE < MIN_ITEM_SPACE:
     # no space at start of belt
     return false
 
-  if items.size() == belt_length * 2 + 1:
+  if items.size() == belt_length / MIN_ITEM_SPACE + 1:
     # belt is full, cannot push new item
     # todo: probably not needed, condition above covers it
     return false
@@ -56,7 +56,7 @@ func push_item(new_item: ItemResource) -> bool:
   if not can_push_item():
     return false
 
-  items.insert(0, {
+  items.append({
     "item": new_item,
     "age": 0.0
   })
@@ -102,10 +102,7 @@ func _ready() -> void:
   ]
 
   if initial_item:
-    items.insert(0, {
-      "item": initial_item,
-      "age": 0.0
-    })
+    push_item(initial_item)
 
 func _process(delta: float) -> void:
   if target:
@@ -125,6 +122,10 @@ func _process(delta: float) -> void:
     item.age = min(item.age + age_delta, max_age)
 
     if item.age < 0:
-      push_error("Item age is negative (%d), previous item at %d" % [item.age, previous_item.age])
+      print("Item age is negative")
+      print(item.age)
+      print("vs previous")
+      print(previous_item.age)
+      print("")
 
     previous_item = item
