@@ -34,7 +34,7 @@ static func perform_recipe(recipe: RecipeResource, output: Array[ItemResource], 
           required_items[item_id] -= 1
           break
 
-  # todo: implement output stack limits
+  # todo: implement output limits
   var produced := recipe.produces.duplicate()
   for item in produced:
     if not item:

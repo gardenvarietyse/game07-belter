@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cr7c37j2sj6pg"]
+
+[ext_resource type="Material" uid="uid://kmpcs4g37p7e" path="res://game/factory/item/pink_glow.material.tres" id="1_rdb4g"]
+[ext_resource type="ArrayMesh" uid="uid://bmhh70rqwgs3c" path="res://game/factory/item/cronched_cube.res" id="2_7shxw"]
+
+[node name="CubeItem" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+material_override = ExtResource("1_rdb4g")
+mesh = ExtResource("2_7shxw")

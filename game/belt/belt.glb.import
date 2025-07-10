@@ -66,6 +66,14 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/path": "res://game/belt/belt_mesh_belt_top_straight_1m.res"
 },
+"belt_mesh_cronched_cube": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 60.0,
+"save_to_file/enabled": true,
+"save_to_file/path": "res://game/factory/item/cronched_cube.res"
+},
 "belt_mesh_miner_v1": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,

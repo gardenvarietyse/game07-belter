@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=34 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -21,6 +21,8 @@
 [ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="16_atndi"]
 [ext_resource type="Material" uid="uid://bb7q58c4ecng8" path="res://game/machine/material/miner_v1.material.tres" id="17_ccv4i"]
 [ext_resource type="ArrayMesh" uid="uid://c0o1t85umqb18" path="res://game/machine/miner_v1.res" id="17_u7g4i"]
+[ext_resource type="Script" uid="uid://sws0pjnqmx6h" path="res://game/machine/machine.gd" id="20_atxdc"]
+[ext_resource type="Resource" uid="uid://pn3j10lp42vw" path="res://game/machine/miner_v1.machine.tres" id="21_yxdr3"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.175904, 0), 0.0, 0.0, 0, 0, Vector2(0.250602, 0.478321), 0.355496, 0.355496, 0, 0, Vector2(0.46747, 1), 0.0, 0.0, 0, 0, Vector2(0.624096, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -234,6 +236,9 @@ script = ExtResource("16_atndi")
 metadata/_custom_type_script = "uid://ck54r48e05h8o"
 
 [node name="MinerV1" type="Node3D" parent="."]
+script = ExtResource("20_atxdc")
+machine = ExtResource("21_yxdr3")
+metadata/_custom_type_script = "uid://sws0pjnqmx6h"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MinerV1"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.5, 0, 0)
