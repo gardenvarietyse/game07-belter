@@ -1,10 +1,12 @@
-[gd_scene load_steps=35 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=40 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
 [ext_resource type="Script" uid="uid://cc4j740tgb3jb" path="res://map/factory_level.gd" id="1_pot3r"]
 [ext_resource type="Gradient" uid="uid://d14nvvgn8hxga" path="res://map/material/sun.gradient.tres" id="2_j15nh"]
 [ext_resource type="Resource" uid="uid://dwxjmk64iu4ax" path="res://game/factory/recipe/pink_cube.recipe.tres" id="2_tusta"]
+[ext_resource type="Theme" uid="uid://bf4g3mcp8pwfq" path="res://ui/theme.tres" id="3_1n4sp"]
+[ext_resource type="Script" uid="uid://c80p1fqb3sxbf" path="res://code/interaction/interaction_label.gd" id="3_5fywg"]
 [ext_resource type="Script" uid="uid://bta1hjqnqrw3n" path="res://code/character/character_controller.gd" id="4_5y3ip"]
 [ext_resource type="Script" uid="uid://bmf8xo86gxljf" path="res://code/character/mouselook.gd" id="5_hf5nt"]
 [ext_resource type="Script" uid="uid://f2xbqgixx5jw" path="res://code/character/character_controller_settings.gd" id="5_pf4ab"]
@@ -20,9 +22,11 @@
 [ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="16_atndi"]
 [ext_resource type="Material" uid="uid://bb7q58c4ecng8" path="res://game/machine/material/miner_v1.material.tres" id="17_ccv4i"]
 [ext_resource type="ArrayMesh" uid="uid://c0o1t85umqb18" path="res://game/machine/miner_v1.res" id="17_u7g4i"]
+[ext_resource type="Script" uid="uid://bihowsdndph3u" path="res://code/character/ray_interactor.gd" id="18_thfgo"]
 [ext_resource type="Script" uid="uid://sws0pjnqmx6h" path="res://game/machine/machine.gd" id="20_atxdc"]
 [ext_resource type="Resource" uid="uid://pn3j10lp42vw" path="res://game/machine/miner_v1.machine.tres" id="21_yxdr3"]
 [ext_resource type="Material" uid="uid://kmpcs4g37p7e" path="res://game/factory/item/pink_glow.material.tres" id="23_yxdr3"]
+[ext_resource type="Script" uid="uid://dary6alap74rl" path="res://game/resource/resource_patch.interactable.gd" id="24_1wq3l"]
 [ext_resource type="ArrayMesh" uid="uid://beugv2cbbrsco" path="res://game/resource/cronched_cube_patch.res" id="24_5fywg"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
@@ -78,10 +82,71 @@ metadata/_custom_type_script = "uid://f2xbqgixx5jw"
 radius = 0.4
 height = 1.8
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_5fywg"]
+size = Vector3(2, 0.2, 2)
+
 [node name="test" type="Node3D"]
 script = ExtResource("1_pot3r")
 test_recipe = ExtResource("2_tusta")
 metadata/_custom_type_script = "uid://cc4j740tgb3jb"
+
+[node name="ui" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_1n4sp")
+
+[node name="top_container" type="VBoxContainer" parent="ui"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ui/top_container"]
+layout_mode = 2
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_bottom = 32
+
+[node name="middle_container" type="VBoxContainer" parent="ui"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="ui/middle_container"]
+layout_mode = 2
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="bottom_container" type="VBoxContainer" parent="ui"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ui/bottom_container"]
+layout_mode = 2
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 64
+
+[node name="interaction_label" type="Label" parent="ui/bottom_container/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+horizontal_alignment = 1
+script = ExtResource("3_5fywg")
 
 [node name="belt_animator" type="Node" parent="."]
 script = ExtResource("11_wig55")
@@ -222,6 +287,12 @@ metadata/_custom_type_script = "uid://bmf8xo86gxljf"
 [node name="Camera3D" type="Camera3D" parent="player/MouseLook"]
 current = true
 
+[node name="RayInteractor" type="RayCast3D" parent="player/MouseLook"]
+target_position = Vector3(0, 0, -2.5)
+collide_with_areas = true
+script = ExtResource("18_thfgo")
+metadata/_custom_type_script = "uid://bihowsdndph3u"
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90175, 0)
 mesh = SubResource("CapsuleMesh_hf5nt")
@@ -247,9 +318,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
 material_override = ExtResource("17_ccv4i")
 mesh = ExtResource("17_u7g4i")
 
-[node name="cube_patch" type="Node3D" parent="."]
+[node name="PinkPatch" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+script = ExtResource("24_1wq3l")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="cube_patch"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PinkPatch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00299978, 0.1, 0)
+shape = SubResource("BoxShape3D_5fywg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PinkPatch"]
 material_override = ExtResource("23_yxdr3")
 mesh = ExtResource("24_5fywg")

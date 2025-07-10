@@ -106,7 +106,7 @@ func _ready() -> void:
     push_item(initial_item)
 
 func _process(delta: float) -> void:
-  if target:
+  if target and items.size() > 0 and items[items.size() - 1].age >= belt_length:
     Factory.transfer_item(self, target)
 
   var age_delta: float = delta * ITEMS_PER_SECOND

@@ -9,6 +9,9 @@ enum MachineState {
   STALLED,
 }
 
+# todo: find optimal value
+const TRANSFER_RATE: float = 8
+
 @export var machine: MachineResource
 @export var state: MachineState = MachineState.INIT
 
@@ -32,6 +35,8 @@ func set_recipe(recipe: RecipeResource) -> void:
 #
 # item transfer
 #
+
+var next_transfer: float = 0.0
 
 func can_push_item() -> bool:
   # todo: input limits
@@ -78,7 +83,10 @@ func _process(delta: float) -> void:
     return
 
   if target:
-    Factory.transfer_item(self, target)
+    next_transfer -= delta
+    if next_transfer <= 0.0:
+      Factory.transfer_item(self, target)
+      next_transfer += TRANSFER_RATE
 
   think -= delta
   if think <= 0.0:

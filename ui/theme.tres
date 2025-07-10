@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://bf4g3mcp8pwfq"]
+
+[ext_resource type="FontFile" uid="uid://dv1uumie4xqgc" path="res://ui/Daydream.ttf" id="1_rqugq"]
+
+[resource]
+default_font = ExtResource("1_rqugq")
+Label/constants/outline_size = 12
