@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://busjx0vhb3wd6"]
+
+[resource]
+transparency = 1
+shading_mode = 2
+specular_mode = 2
+albedo_color = Color(0.083, 0.4316, 0.83, 0.498039)
+metallic_specular = 0.0
+emission_enabled = true
+emission = Color(0.1, 0.52, 1, 1)
+emission_energy_multiplier = 2.0
+disable_receive_shadows = true

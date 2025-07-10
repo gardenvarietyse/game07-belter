@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="MachineResource" load_steps=3 format=3 uid="uid://pn3j10lp42vw"]
 
-[ext_resource type="Script" uid="uid://cupv4b1j2ixye" path="res://game/factory/machine_resource.gd" id="1_d4r16"]
 [ext_resource type="Resource" uid="uid://b5ncnfb1kk5yd" path="res://game/factory/recipe/pink_cronch.recipe.tres" id="1_hdduu"]
+[ext_resource type="Script" uid="uid://cupv4b1j2ixye" path="res://game/machine/machine_resource.gd" id="2_hdduu"]
 
 [resource]
-script = ExtResource("1_d4r16")
+script = ExtResource("2_hdduu")
 name = "Miner v1"
 description = "Produces cronch at 0.5/s"
 recipe = ExtResource("1_hdduu")

@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="RecipeResource" load_steps=5 format=3 uid="uid://dwxjmk64iu4ax"]
 
-[ext_resource type="Script" uid="uid://wefdh4l5wc84" path="res://game/factory/item_resource.gd" id="1_u577v"]
+[ext_resource type="Script" uid="uid://wefdh4l5wc84" path="res://game/factory/item/item_resource.gd" id="1_u577v"]
 [ext_resource type="Resource" uid="uid://i2qbybhvw1e5" path="res://game/factory/item/pink_cronch.item.tres" id="2_cun7e"]
 [ext_resource type="Resource" uid="uid://dqw2kc40wnjjk" path="res://game/factory/item/pink_cube.item.tres" id="2_kyxte"]
-[ext_resource type="Script" uid="uid://b6iq7ygmxnacg" path="res://game/factory/recipe_resource.gd" id="3_cun7e"]
+[ext_resource type="Script" uid="uid://b6iq7ygmxnacg" path="res://game/factory/recipe/recipe_resource.gd" id="3_cun7e"]
 
 [resource]
 script = ExtResource("3_cun7e")

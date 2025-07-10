@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=37 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -20,14 +20,11 @@
 [ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
 [ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/belt/belt.gd" id="15_ip1ob"]
 [ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="16_atndi"]
-[ext_resource type="Material" uid="uid://bb7q58c4ecng8" path="res://game/machine/material/miner_v1.material.tres" id="17_ccv4i"]
-[ext_resource type="ArrayMesh" uid="uid://c0o1t85umqb18" path="res://game/machine/miner_v1.res" id="17_u7g4i"]
 [ext_resource type="Script" uid="uid://bihowsdndph3u" path="res://code/character/ray_interactor.gd" id="18_thfgo"]
-[ext_resource type="Script" uid="uid://sws0pjnqmx6h" path="res://game/machine/machine.gd" id="20_atxdc"]
-[ext_resource type="Resource" uid="uid://pn3j10lp42vw" path="res://game/machine/miner_v1.machine.tres" id="21_yxdr3"]
-[ext_resource type="Material" uid="uid://kmpcs4g37p7e" path="res://game/factory/item/pink_glow.material.tres" id="23_yxdr3"]
-[ext_resource type="Script" uid="uid://dary6alap74rl" path="res://game/resource/resource_patch.interactable.gd" id="24_1wq3l"]
-[ext_resource type="ArrayMesh" uid="uid://beugv2cbbrsco" path="res://game/resource/cronched_cube_patch.res" id="24_5fywg"]
+[ext_resource type="Script" uid="uid://oxorgv1ivkwb" path="res://game/factory/builder.gd" id="20_qw225"]
+[ext_resource type="Material" uid="uid://busjx0vhb3wd6" path="res://game/machine/build_ghost.material.tres" id="21_d52pl"]
+[ext_resource type="PackedScene" uid="uid://c1w4vbw4l3g0a" path="res://game/machine/prefab/miner_v1.tscn" id="24_thfgo"]
+[ext_resource type="PackedScene" uid="uid://dafkw51k3djy0" path="res://game/resource/pink_patch.tscn" id="25_5fywg"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.175904, 0), 0.0, 0.0, 0, 0, Vector2(0.250602, 0.478321), 0.355496, 0.355496, 0, 0, Vector2(0.46747, 1), 0.0, 0.0, 0, 0, Vector2(0.624096, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -72,18 +69,17 @@ crouch_height = 1.0
 crouch_speed = 1.5
 jump_height = 2.0
 gravity_factor = 1.0
-air_control = 0.01
+air_control = 0.1
 variable_jump_cut = 1.0
 can_fly = true
 fly_speed = 10.0
 metadata/_custom_type_script = "uid://f2xbqgixx5jw"
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_5fywg"]
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hf5nt"]
 radius = 0.4
 height = 1.8
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_5fywg"]
-size = Vector3(2, 0.2, 2)
 
 [node name="test" type="Node3D"]
 script = ExtResource("1_pot3r")
@@ -177,6 +173,7 @@ environment = SubResource("Environment_j15nh")
 
 [node name="ground" type="StaticBody3D" parent="environment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_mask = 6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="environment/ground"]
 shape = SubResource("BoxShape3D_cobcw")
@@ -275,6 +272,8 @@ skeleton = NodePath("../..")
 
 [node name="player" type="CharacterBody3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -18, 0, -2)
+collision_layer = 2
+collision_mask = 13
 script = ExtResource("4_5y3ip")
 settings = SubResource("Resource_y2gqy")
 metadata/_custom_type_script = "uid://bta1hjqnqrw3n"
@@ -289,9 +288,25 @@ current = true
 
 [node name="RayInteractor" type="RayCast3D" parent="player/MouseLook"]
 target_position = Vector3(0, 0, -2.5)
+collision_mask = 40
 collide_with_areas = true
 script = ExtResource("18_thfgo")
 metadata/_custom_type_script = "uid://bihowsdndph3u"
+
+[node name="Builder" type="RayCast3D" parent="player/MouseLook"]
+target_position = Vector3(0, 0, -10)
+script = ExtResource("20_qw225")
+ghost_material = ExtResource("21_d52pl")
+metadata/_custom_type_script = "uid://oxorgv1ivkwb"
+
+[node name="GhostArea" type="Area3D" parent="player/MouseLook/Builder"]
+collision_layer = 64
+collision_mask = 30
+input_ray_pickable = false
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player/MouseLook/Builder/GhostArea"]
+shape = SubResource("BoxShape3D_5fywg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90175, 0)
@@ -306,26 +321,8 @@ metadata/_custom_type_script = "uid://cxaet3e6qeps6"
 script = ExtResource("16_atndi")
 metadata/_custom_type_script = "uid://ck54r48e05h8o"
 
-[node name="MinerV1" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+[node name="MinerV1" parent="." instance=ExtResource("24_thfgo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
-script = ExtResource("20_atxdc")
-machine = ExtResource("21_yxdr3")
-target = NodePath("../Belt")
-metadata/_custom_type_script = "uid://sws0pjnqmx6h"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MinerV1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
-material_override = ExtResource("17_ccv4i")
-mesh = ExtResource("17_u7g4i")
-
-[node name="PinkPatch" type="Area3D" parent="."]
+[node name="PinkPatch" parent="." instance=ExtResource("25_5fywg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
-script = ExtResource("24_1wq3l")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PinkPatch"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00299978, 0.1, 0)
-shape = SubResource("BoxShape3D_5fywg")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PinkPatch"]
-material_override = ExtResource("23_yxdr3")
-mesh = ExtResource("24_5fywg")

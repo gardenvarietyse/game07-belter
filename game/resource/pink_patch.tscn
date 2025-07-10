@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://dafkw51k3djy0"]
+
+[ext_resource type="Material" uid="uid://kmpcs4g37p7e" path="res://game/factory/item/pink_glow.material.tres" id="2_7mohm"]
+[ext_resource type="Script" uid="uid://dsi1m3231blj0" path="res://game/resource/resource_patch.gd" id="3_7mohm"]
+[ext_resource type="ArrayMesh" uid="uid://beugv2cbbrsco" path="res://game/resource/cronched_cube_patch.res" id="3_hdaoe"]
+[ext_resource type="Resource" uid="uid://b5ncnfb1kk5yd" path="res://game/factory/recipe/pink_cronch.recipe.tres" id="4_hdaoe"]
+
+[sub_resource type="GDScript" id="GDScript_dqx56"]
+script/source = "extends Interactable
+
+@export var resource_name: String = \"Pink Cubite\"
+
+func get_prompt() -> String:
+  return resource_name
+
+func can_interact() -> bool:
+  return false
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5fywg"]
+size = Vector3(2, 0.2, 2)
+
+[node name="PinkPatch" type="Node3D"]
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = SubResource("GDScript_dqx56")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00299978, 0.1, 0)
+shape = SubResource("BoxShape3D_5fywg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactable"]
+transform = Transform3D(1.58634, 0, 0, 0, 1.58634, 0, 0, 0, 1.58634, 0, 0, 0)
+material_override = ExtResource("2_7mohm")
+mesh = ExtResource("3_hdaoe")
+
+[node name="ResourcePatch" type="Area3D" parent="." groups=["resource_patch"]]
+collision_layer = 16
+collision_mask = 64
+input_ray_pickable = false
+monitoring = false
+script = ExtResource("3_7mohm")
+resource_recipe = ExtResource("4_hdaoe")
+metadata/_custom_type_script = "uid://dsi1m3231blj0"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="ResourcePatch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00299978, 0.1, 0)
+shape = SubResource("BoxShape3D_5fywg")

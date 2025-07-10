@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemResource" load_steps=3 format=3 uid="uid://i2qbybhvw1e5"]
 
 [ext_resource type="PackedScene" uid="uid://cr7c37j2sj6pg" path="res://game/factory/item/pink_cronch.representation.tscn" id="1_y1uom"]
-[ext_resource type="Script" uid="uid://wefdh4l5wc84" path="res://game/factory/item_resource.gd" id="2_1f42v"]
+[ext_resource type="Script" uid="uid://wefdh4l5wc84" path="res://game/factory/item/item_resource.gd" id="2_1f42v"]
 
 [resource]
 script = ExtResource("2_1f42v")

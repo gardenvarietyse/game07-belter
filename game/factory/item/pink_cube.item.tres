@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemResource" load_steps=3 format=3 uid="uid://dqw2kc40wnjjk"]
 
 [ext_resource type="PackedScene" uid="uid://cvl82j50uib67" path="res://game/factory/item/pink_cube.representation.tscn" id="1_0wo48"]
-[ext_resource type="Script" uid="uid://wefdh4l5wc84" path="res://game/factory/item_resource.gd" id="2_axhyg"]
+[ext_resource type="Script" uid="uid://wefdh4l5wc84" path="res://game/factory/item/item_resource.gd" id="2_axhyg"]
 
 [resource]
 script = ExtResource("2_axhyg")
