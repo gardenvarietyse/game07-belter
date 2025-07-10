@@ -3,9 +3,12 @@ extends Node3D
 
 # todo: belt tiers
 const ITEMS_PER_SECOND: float = 0.5
+const MIN_ITEM_SPACE: float = 0.5
+
+@export var target: Node3D
 
 @export var initial_item: ItemResource
-@export var length: float = 1.0
+@export var belt_length: float = 1.0
 var points: Array[Vector3i] = []
 
 # format: { item: ItemResource, age: float }
@@ -18,28 +21,39 @@ static func make_belt(_points: Array[Vector3i]) -> Belt:
 
   var belt: Belt = Belt.new()
 
-  var belt_length: float = 0.0
+  var new_belt_length: float = 0.0
   for i in range(_points.size() - 1):
     var start: Vector3i = _points[i]
     var end: Vector3i = _points[i + 1]
-    belt_length += start.distance_to(end)
+    new_belt_length += start.distance_to(end)
 
   belt.points = _points.duplicate()
-  belt.length = belt_length
+  belt.belt_length = new_belt_length
 
   return belt
+
+#
+# item transfer
+#
+
+func can_push_item() -> bool:
+  if items.size() > 0 and items[items.size() - 1].age < MIN_ITEM_SPACE:
+    # no space at start of belt
+    return false
+
+  if items.size() == belt_length * 2 + 1:
+    # belt is full, cannot push new item
+    # todo: probably not needed, condition above covers it
+    return false
+
+  return true
 
 func push_item(new_item: ItemResource) -> bool:
   if not new_item:
     push_error("Cannot push null new_item to belt")
     return false
 
-  if items.size() > 0 and items[items.size() - 1].age < 1.0:
-    # no space for new item
-    return false
-
-  if items.size() == length + 1:
-    # belt is full, cannot push new item
+  if not can_push_item():
     return false
 
   items.insert(0, {
@@ -49,6 +63,30 @@ func push_item(new_item: ItemResource) -> bool:
 
   return true
 
+func can_take_item() -> bool:
+  if not target:
+    return false
+
+  if items.size() == 0:
+    return false
+
+  return items[items.size() - 1].age >= belt_length
+
+func take_item() -> ItemResource:
+  if not can_take_item():
+    return null
+
+  var item: Dictionary = items.pop_back()
+  if not item or not item.item:
+    push_error("Item is null, cannot take from belt")
+    return null
+
+  return item.item
+
+#
+# logic
+#
+
 func _ready() -> void:
   points = [
     Vector3i(
@@ -57,7 +95,7 @@ func _ready() -> void:
       int(transform.origin.z)
     ),
     Vector3i(
-      int(transform.origin.x) + int(length),
+      int(transform.origin.x) + int(belt_length),
       int(transform.origin.y),
       int(transform.origin.z)
     ),
@@ -70,18 +108,23 @@ func _ready() -> void:
     })
 
 func _process(delta: float) -> void:
-  # todo: transfer item from belt to target
+  if target:
+    Factory.transfer_item(self, target)
+
   var age_delta: float = delta * ITEMS_PER_SECOND
   var previous_item: Variant = null
-  var max_age: float = length
+  var max_age: float = belt_length
 
   for i in range(items.size(), 0, -1):
     if previous_item != null:
-      max_age = previous_item.age - 1
+      max_age = previous_item.age - MIN_ITEM_SPACE
     else:
-      max_age = length
+      max_age = belt_length
 
     var item: Dictionary = items[i - 1]
     item.age = min(item.age + age_delta, max_age)
+
+    if item.age < 0:
+      push_error("Item age is negative (%d), previous item at %d" % [item.age, previous_item.age])
 
     previous_item = item

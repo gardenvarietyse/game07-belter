@@ -12,9 +12,11 @@ enum MachineState {
 @export var machine: MachineResource
 @export var state: MachineState = MachineState.INIT
 
-# todo: input/output limits
-@export var input: Array[ItemResource] = []
-@export var output: Array[ItemResource] = []
+# todo: input_buffer/output_buffer limits
+@export var input_buffer: Array[ItemResource] = []
+@export var output_buffer: Array[ItemResource] = []
+
+@export var target: Node3D
 
 var think: float = 0.0
 
@@ -27,6 +29,43 @@ func set_recipe(recipe: RecipeResource) -> void:
   # todo: startup time
   state = MachineState.WORKING
 
+#
+# item transfer
+#
+
+func can_push_item() -> bool:
+  # todo: input limits
+  if not machine or not machine.recipe:
+    return false
+
+  return true
+  
+func push_item(item: ItemResource) -> bool:
+  if not item:
+    push_error("Cannot push null item to machine")
+    return false
+  
+  input_buffer.append(item)
+  return true
+
+func can_take_item() -> bool:
+  return output_buffer.size() > 0
+
+func take_item() -> ItemResource:
+  if not can_take_item():
+    return null
+
+  var item: ItemResource = output_buffer.pop_back()
+  if not item:
+    push_error("Item is null, cannot take from machine")
+    return null
+  
+  return item
+
+#
+# logic
+#
+
 func _ready() -> void:
   if not machine:
     push_error("MachineResource is not set")
@@ -38,12 +77,13 @@ func _process(delta: float) -> void:
   if not machine.recipe:
     return
 
+  if target:
+    Factory.transfer_item(self, target)
+
   think -= delta
   if think <= 0.0:
     think = machine.production_time + think
-    if Factory.perform_recipe(machine.recipe, output, input):
-      print("Machine produced: ", output)
+    if Factory.perform_recipe(machine.recipe, output_buffer, input_buffer):
       state = MachineState.WORKING
     else:
-      print("Machine failed to produce output")
       state = MachineState.STALLED

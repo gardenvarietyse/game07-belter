@@ -48,8 +48,8 @@ func update_items() -> void:
       var item = belt.items[i]
       var child = item_nodes[i] as Node3D
 
-      var progress = item.age / belt.length
-      child.position.z = - progress * (belt.length)
+      var progress = item.age / belt.belt_length
+      child.position.z = - progress * belt.belt_length
   
 func init() -> void:
   if not belt.points or belt.points.size() < 2:

@@ -1,11 +1,10 @@
-[gd_scene load_steps=34 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=33 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
 [ext_resource type="Script" uid="uid://cc4j740tgb3jb" path="res://map/factory_level.gd" id="1_pot3r"]
 [ext_resource type="Gradient" uid="uid://d14nvvgn8hxga" path="res://map/material/sun.gradient.tres" id="2_j15nh"]
 [ext_resource type="Resource" uid="uid://dwxjmk64iu4ax" path="res://game/factory/recipe/pink_cube.recipe.tres" id="2_tusta"]
-[ext_resource type="Resource" uid="uid://dqw2kc40wnjjk" path="res://game/factory/item/pink_cube.item.tres" id="3_atxdc"]
 [ext_resource type="Script" uid="uid://bta1hjqnqrw3n" path="res://code/character/character_controller.gd" id="4_5y3ip"]
 [ext_resource type="Script" uid="uid://bmf8xo86gxljf" path="res://code/character/mouselook.gd" id="5_hf5nt"]
 [ext_resource type="Script" uid="uid://f2xbqgixx5jw" path="res://code/character/character_controller_settings.gd" id="5_pf4ab"]
@@ -227,20 +226,20 @@ mesh = SubResource("CapsuleMesh_hf5nt")
 
 [node name="Belt" type="Node3D" parent="."]
 script = ExtResource("15_ip1ob")
-initial_item = ExtResource("3_atxdc")
-length = 10.0
+belt_length = 10.0
 metadata/_custom_type_script = "uid://cxaet3e6qeps6"
 
 [node name="BeltRenderer" type="Node3D" parent="Belt"]
 script = ExtResource("16_atndi")
 metadata/_custom_type_script = "uid://ck54r48e05h8o"
 
-[node name="MinerV1" type="Node3D" parent="."]
+[node name="MinerV1" type="Node3D" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("20_atxdc")
 machine = ExtResource("21_yxdr3")
+target = NodePath("../Belt")
 metadata/_custom_type_script = "uid://sws0pjnqmx6h"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MinerV1"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.5, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
 material_override = ExtResource("17_ccv4i")
 mesh = ExtResource("17_u7g4i")
