@@ -1,8 +1,11 @@
-[gd_scene load_steps=27 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=32 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
+[ext_resource type="Script" uid="uid://cc4j740tgb3jb" path="res://map/factory_level.gd" id="1_pot3r"]
 [ext_resource type="Gradient" uid="uid://d14nvvgn8hxga" path="res://map/material/sun.gradient.tres" id="2_j15nh"]
+[ext_resource type="Resource" uid="uid://dwxjmk64iu4ax" path="res://game/factory/recipe/pink_cube.recipe.tres" id="2_tusta"]
+[ext_resource type="Resource" uid="uid://dqw2kc40wnjjk" path="res://game/factory/item/pink_cube.item.tres" id="3_atxdc"]
 [ext_resource type="Script" uid="uid://bta1hjqnqrw3n" path="res://code/character/character_controller.gd" id="4_5y3ip"]
 [ext_resource type="Script" uid="uid://bmf8xo86gxljf" path="res://code/character/mouselook.gd" id="5_hf5nt"]
 [ext_resource type="Script" uid="uid://f2xbqgixx5jw" path="res://code/character/character_controller_settings.gd" id="5_pf4ab"]
@@ -14,8 +17,10 @@
 [ext_resource type="ArrayMesh" uid="uid://7h13ignvdrjq" path="res://game/belt/belt_mesh_belt_top_straight_1m.res" id="10_wig55"]
 [ext_resource type="Script" uid="uid://b53fm0vvgbhds" path="res://game/belt/material/belt_animator.gd" id="11_wig55"]
 [ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
-[ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/factory/belt.gd" id="15_ip1ob"]
+[ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/belt/belt.gd" id="15_ip1ob"]
 [ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="16_atndi"]
+[ext_resource type="Material" uid="uid://bb7q58c4ecng8" path="res://game/machine/material/miner_v1.material.tres" id="17_ccv4i"]
+[ext_resource type="ArrayMesh" uid="uid://c0o1t85umqb18" path="res://game/machine/miner_v1.res" id="17_u7g4i"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.175904, 0), 0.0, 0.0, 0, 0, Vector2(0.250602, 0.478321), 0.355496, 0.355496, 0, 0, Vector2(0.46747, 1), 0.0, 0.0, 0, 0, Vector2(0.624096, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -26,14 +31,14 @@ offsets = PackedFloat32Array(0, 0.2, 0.395887, 0.650386, 0.902314, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.14219, 0.156127, 0.410448, 1, 0, 0.6, 0.858824, 1, 0, 0.6, 0.858824, 1, 0.141176, 0.156863, 0.411765, 1, 0, 0, 0, 1)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hf5nt"]
-sky_top_color = Color(0.0454063, 0.458256, 0.715642, 1)
+sky_top_color = Color(0, 0.6, 0.858824, 1)
 
 [sub_resource type="Sky" id="Sky_pf4ab"]
 sky_material = SubResource("ProceduralSkyMaterial_hf5nt")
 
 [sub_resource type="Environment" id="Environment_j15nh"]
 background_mode = 2
-background_energy_multiplier = 0.659407
+background_energy_multiplier = 0.951545
 sky = SubResource("Sky_pf4ab")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cobcw"]
@@ -71,6 +76,9 @@ radius = 0.4
 height = 1.8
 
 [node name="test" type="Node3D"]
+script = ExtResource("1_pot3r")
+test_recipe = ExtResource("2_tusta")
+metadata/_custom_type_script = "uid://cc4j740tgb3jb"
 
 [node name="belt_animator" type="Node" parent="."]
 script = ExtResource("11_wig55")
@@ -80,9 +88,9 @@ belt_material = ExtResource("9_1mk5u")
 [node name="environment" type="Node" parent="."]
 
 [node name="DayNightCycle" type="Node3D" parent="environment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 604.004, 0)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 604.004, 0)
 script = ExtResource("1_fijog")
-time_of_day = 8.0
+time_of_day = 10.215
 latitude = 8.79
 longitude = 2.55
 time_scale = 50.0
@@ -92,8 +100,8 @@ sky_color = SubResource("Gradient_5y3ip")
 metadata/_custom_type_script = "uid://cv14uh80gawue"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="environment/DayNightCycle"]
-transform = Transform3D(0.501687, 0.350559, -0.790834, 0, 0.914207, 0.405247, 0.865049, -0.203307, 0.458645, 0, 0, 0)
-light_color = Color(0.910405, 0.761412, 0.58991, 1)
+transform = Transform3D(0.785733, 0.468534, -0.403855, 0, 0.652889, 0.757453, 0.618565, -0.595156, 0.512997, 0, 0, 0)
+light_color = Color(1, 0.976582, 0.866485, 1)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="environment/DayNightCycle"]
@@ -198,7 +206,7 @@ mesh = ExtResource("10_wig55")
 skeleton = NodePath("../..")
 
 [node name="player" type="CharacterBody3D" parent="."]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, -1)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -18, 0, -2)
 script = ExtResource("4_5y3ip")
 settings = SubResource("Resource_y2gqy")
 metadata/_custom_type_script = "uid://bta1hjqnqrw3n"
@@ -209,6 +217,7 @@ script = ExtResource("5_hf5nt")
 metadata/_custom_type_script = "uid://bmf8xo86gxljf"
 
 [node name="Camera3D" type="Camera3D" parent="player/MouseLook"]
+current = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90175, 0)
@@ -216,9 +225,17 @@ mesh = SubResource("CapsuleMesh_hf5nt")
 
 [node name="Belt" type="Node3D" parent="."]
 script = ExtResource("15_ip1ob")
+initial_item = ExtResource("3_atxdc")
 length = 10.0
 metadata/_custom_type_script = "uid://cxaet3e6qeps6"
 
 [node name="BeltRenderer" type="Node3D" parent="Belt"]
 script = ExtResource("16_atndi")
 metadata/_custom_type_script = "uid://ck54r48e05h8o"
+
+[node name="MinerV1" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MinerV1"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.5, 0, 0)
+material_override = ExtResource("17_ccv4i")
+mesh = ExtResource("17_u7g4i")

@@ -2,7 +2,6 @@ class_name BeltRenderer
 extends Node3D
 
 const BELT_TIER1: PackedScene = preload("res://game/belt/prefab/belt_straight_tier1.tscn")
-const PINK_CUBE: PackedScene = preload("res://game/factory/item/cube.item.tscn")
 
 var belt: Belt
 var belt_ready: bool = false
@@ -22,11 +21,15 @@ func _process(_delta: float) -> void:
   update_items()
 
 func create_children() -> void:
-  for item in belt.items:
-    var item_instance: Node3D = PINK_CUBE.instantiate()
+  for item_data in belt.items:
+    if not item_data or not item_data.item.representation:
+      push_error("Item or its representation is null", item_data)
+      continue
+
+    var item_instance: Node3D = item_data.item.representation.instantiate()
     item_instance.position.x = 0.5
     item_instance.position.y = 0.7
-    item_instance.position.z = - item.age
+    item_instance.position.z = - item_data.age
     item_instance.add_to_group("belt_item")
     add_child(item_instance)
 

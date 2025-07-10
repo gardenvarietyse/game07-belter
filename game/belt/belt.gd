@@ -4,6 +4,7 @@ extends Node3D
 # todo: belt tiers
 const ITEMS_PER_SECOND: float = 0.5
 
+@export var initial_item: ItemResource
 @export var length: float = 1.0
 var points: Array[Vector3i] = []
 
@@ -62,10 +63,11 @@ func _ready() -> void:
     ),
   ]
 
-  items.insert(0, {
-    "item": ItemResource.new(),
-    "age": 0.0
-  })
+  if initial_item:
+    items.insert(0, {
+      "item": initial_item,
+      "age": 0.0
+    })
 
 func _process(delta: float) -> void:
   # todo: transfer item from belt to target

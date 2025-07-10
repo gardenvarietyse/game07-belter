@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cvl82j50uib67"]
 
-[ext_resource type="Material" uid="uid://kmpcs4g37p7e" path="res://game/factory/item/test_item.material.tres" id="1_kombn"]
+[ext_resource type="Material" uid="uid://kmpcs4g37p7e" path="res://game/factory/item/pink_glow.material.tres" id="1_kombn"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ye4n1"]
 size = Vector3(0.5, 0.5, 0.5)
