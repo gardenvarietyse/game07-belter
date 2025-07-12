@@ -106,3 +106,8 @@ player_wheel_up={
 3d_physics/layer_5="RESOURCE_PATCH"
 3d_physics/layer_6="INTERACTABLE"
 3d_physics/layer_7="BUILDER_GHOST"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+jolt_physics_3d/simulation/areas_detect_static_bodies=true

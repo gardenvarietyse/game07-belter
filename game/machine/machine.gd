@@ -9,9 +9,6 @@ enum MachineState {
   STALLED,
 }
 
-# todo: find optimal value
-const TRANSFER_RATE: float = 8
-
 @export var machine: MachineResource
 @export var state: MachineState = MachineState.INIT
 
@@ -20,8 +17,6 @@ const TRANSFER_RATE: float = 8
 @export var output_buffer: Array[ItemResource] = []
 
 @export var target: Node3D
-
-var think: float = 0.0
 
 func set_recipe(recipe: RecipeResource) -> void:
   if not recipe:
@@ -36,6 +31,8 @@ func set_recipe(recipe: RecipeResource) -> void:
 # item transfer
 #
 
+# todo: find optimal value
+const TRANSFER_RATE: float = 8
 var next_transfer: float = 0.0
 
 func can_push_item() -> bool:
@@ -71,12 +68,14 @@ func take_item() -> ItemResource:
 # logic
 #
 
+var next_production: float = 0.0
+
 func _ready() -> void:
   if not machine:
     push_error("MachineResource is not set")
   
   set_recipe(machine.recipe)
-  think = machine.production_time
+  next_production = 1 / machine.output_per_second
 
 func _process(delta: float) -> void:
   if not machine.recipe:
@@ -86,11 +85,11 @@ func _process(delta: float) -> void:
     next_transfer -= delta
     if next_transfer <= 0.0:
       Factory.transfer_item(self, target)
-      next_transfer += TRANSFER_RATE
+      next_transfer = 1 / TRANSFER_RATE + next_transfer
 
-  think -= delta
-  if think <= 0.0:
-    think = machine.production_time + think
+  next_production -= delta
+  if next_production <= 0.0:
+    next_production = machine.output_per_second + next_production
     if Factory.perform_recipe(machine.recipe, output_buffer, input_buffer):
       state = MachineState.WORKING
     else:

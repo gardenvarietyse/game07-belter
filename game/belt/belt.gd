@@ -2,7 +2,7 @@ class_name Belt
 extends Node3D
 
 # todo: belt tiers
-const ITEMS_PER_SECOND: float = 0.5
+const ITEMS_PER_MINUTE: float = 30
 const ITEM_SIZE: float = 0.5
 
 @export var target: Node3D
@@ -11,6 +11,7 @@ const ITEM_SIZE: float = 0.5
 @export var belt_length: float = 1.0
 var points: Array[Vector3i] = []
 
+var items_per_second: float = ITEMS_PER_MINUTE / 60.0
 # format: { item: ItemResource, age: float }
 var items: Array[Dictionary] = []
 
@@ -109,7 +110,7 @@ func _process(delta: float) -> void:
   if target and items.size() > 0 and items[items.size() - 1].age >= belt_length:
     Factory.transfer_item(self, target)
 
-  var age_delta: float = delta * ITEMS_PER_SECOND
+  var age_delta: float = delta * items_per_second
   var previous_item_data: Variant = null
 
   for i in range(items.size()):

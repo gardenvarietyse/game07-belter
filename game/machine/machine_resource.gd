@@ -6,4 +6,4 @@ extends Resource
 @export var recipe: RecipeResource
 
 # how frequently the machine turns inputs into outputs
-@export var production_time: float = 2.0
+@export var output_per_second: float = 2.0

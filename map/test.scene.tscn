@@ -301,7 +301,7 @@ metadata/_custom_type_script = "uid://oxorgv1ivkwb"
 
 [node name="GhostArea" type="Area3D" parent="player/MouseLook/Builder"]
 collision_layer = 64
-collision_mask = 30
+collision_mask = 24
 input_ray_pickable = false
 monitoring = false
 
@@ -321,8 +321,9 @@ metadata/_custom_type_script = "uid://cxaet3e6qeps6"
 script = ExtResource("16_atndi")
 metadata/_custom_type_script = "uid://ck54r48e05h8o"
 
-[node name="MinerV1" parent="." instance=ExtResource("24_thfgo")]
+[node name="MinerV1" parent="." node_paths=PackedStringArray("target") instance=ExtResource("24_thfgo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+target = NodePath("../Belt")
 
 [node name="PinkPatch" parent="." instance=ExtResource("25_5fywg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)

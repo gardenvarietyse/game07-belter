@@ -11,12 +11,12 @@ func get_prompt() -> String:
 
 func show_prompt() -> void:
   if can_interact():
-    SignalBus.emit(SET_MESSAGE, "[E] %s" % self.get_prompt())
+    SignalBus.emit(SET_MESSAGE, {"message": "[E] %s" % self.get_prompt(), "prio": 1})
   else:
-    SignalBus.emit(SET_MESSAGE, self.get_prompt())
+    SignalBus.emit(SET_MESSAGE, {"message": self.get_prompt(), "prio": 1})
 
 static func clear_prompt() -> void:
-  SignalBus.emit(SET_MESSAGE, "")
+  SignalBus.emit(SET_MESSAGE, {"message": "", "prio": 1})
 
 func interact() -> void:
   pass

@@ -7,6 +7,8 @@ enum BuilderState {
 }
 
 const OUTPUT_NODE_NAME: String = "buildables"
+const GHOST_COLOR_VALID: Color = Color("#156ed47f")
+const GHOST_COLOR_INVALID: Color = Color("#d4156e7f")
 
 @export var ghost_material: Material
 
@@ -27,9 +29,19 @@ func set_state(new_state: BuilderState) -> void:
   state = new_state
 
   if state == BuilderState.INACTIVE:
+    SignalBus.emit(Interactable.SET_MESSAGE, {
+      "message": "",
+      "prio": 2,
+    })
+
     buildable_resource = null
     clear_ghost()
   elif state == BuilderState.PLACING:
+    SignalBus.emit(Interactable.SET_MESSAGE, {
+      "message": "placing %s" % buildable_resource.name,
+      "prio": 2,
+    })
+
     create_ghost()
   else:
     push_error("Unknown BuilderState: %s" % str(state))
@@ -41,7 +53,7 @@ func set_buildable(buildable: BuildableResource) -> void:
     
   buildable_resource = buildable
 
-  create_ghost()
+  set_state(BuilderState.PLACING)
 
 func can_place() -> bool:
   if state != BuilderState.PLACING:
@@ -62,21 +74,11 @@ func check_valid_placement():
     return false
 
   var overlapping_ghost_areas: Array[Area3D] = buildable_ghost_area.get_overlapping_areas()
-  print(overlapping_ghost_areas)
-  var overlapping_patches: Array[Area3D] = overlapping_ghost_areas.filter(func(area: Area3D) -> bool:
-    return area.is_in_group("resource_patch")
-  )
-  var overlapping_other = max(0, overlapping_ghost_areas.size() - overlapping_patches.size())
-
-  print("overlapping %d total; %d patches, %d other" % [
-    overlapping_ghost_areas.size(),
-    overlapping_patches.size(),
-    overlapping_other,
-  ])
+  var overlapping_ghost_bodies: Array[Node3D] = buildable_ghost_area.get_overlapping_bodies()
 
   # todo: check that all patches are of same type
-  valid_placement = overlapping_patches.size() > 0
-  valid_placement = valid_placement and overlapping_other == 0
+  valid_placement = overlapping_ghost_areas.size() > 0
+  valid_placement = valid_placement and overlapping_ghost_bodies.size() == 0
 
 func place_building() -> void:
   if not can_place():
@@ -158,11 +160,11 @@ func show_ghost() -> void:
     buildable_ghost_area.monitoring = true
 
     if valid_placement:
-      (buildable_ghost.material_override as StandardMaterial3D).albedo_color = Color(0.0, 1.0, 0.0, 0.5) # green
-      (buildable_ghost.material_override as StandardMaterial3D).emission = Color(0.0, 1.0, 0.0, 0.5) # green
+      (buildable_ghost.material_override as StandardMaterial3D).albedo_color = GHOST_COLOR_VALID
+      (buildable_ghost.material_override as StandardMaterial3D).emission = GHOST_COLOR_VALID
     else:
-      (buildable_ghost.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.0, 0.0, 0.5) # red
-      (buildable_ghost.material_override as StandardMaterial3D).emission = Color(1.0, 0.0, 0.0, 0.5) # red
+      (buildable_ghost.material_override as StandardMaterial3D).albedo_color = GHOST_COLOR_INVALID
+      (buildable_ghost.material_override as StandardMaterial3D).emission = GHOST_COLOR_INVALID
 
 func hide_ghost() -> void:
   if buildable_ghost:
@@ -173,7 +175,7 @@ func hide_ghost() -> void:
 # logic
 #
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
   if not is_colliding():
     hide_ghost()
     return
@@ -187,19 +189,12 @@ func _input(event: InputEvent) -> void:
   if event.is_action_pressed("player_build"):
     if state == BuilderState.INACTIVE:
       # todo: buildable picker ui
-      buildable_resource = load("res://game/factory/buildable/miner_v1.buildable.tres")
+      var miner: BuildableResource = load("res://game/factory/buildable/miner_v1.buildable.tres")
+      set_buildable(miner)
 
-      set_state(BuilderState.PLACING)
     elif state == BuilderState.PLACING:
       set_state(BuilderState.INACTIVE)
       return
 
-    if buildable_resource or not is_colliding():
-      return
-
-    create_ghost()
-
-    var target_point: Vector3 = get_collision_point()
-    place_ghost(target_point)
   elif event.is_action_pressed("player_fire"):
     place_building()
