@@ -34,6 +34,9 @@ var ghost_mode: GhostMode:
 
 var _ghost_ready: bool = false
 
+func _ready() -> void:
+  set_process(false)
+
 #
 # ghost api
 #
@@ -114,8 +117,7 @@ func rotate_ghost(ccw: bool) -> void:
     push_error("Ghost instance is null, cannot rotate mesh")
     return
 
-  var direction: float = 1 if ccw else -1
-  ghost_instance.global_transform.basis = Basis().rotated(Vector3.UP, PI / 2 * direction) * ghost_instance.global_transform.basis
+  ghost_instance.rotate_ghost(ccw)
 
 func build(root: Node3D) -> void:
   if not _ghost_ready:

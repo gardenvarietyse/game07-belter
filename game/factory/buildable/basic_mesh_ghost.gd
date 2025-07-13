@@ -29,7 +29,7 @@ func init() -> void:
 
   # todo: dynamic collision mask
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
   if not _ready:
     return
 
@@ -37,7 +37,7 @@ func _process(_delta: float) -> void:
     return
 
   self.global_position = points[0]
-  self.mesh_instance.position = self.global_transform.basis * buildable_resource.scene_offset
+  self.mesh_instance.position = mesh_instance.global_transform.basis * buildable_resource.scene_offset
 
   update_ghost_area()
   update_placement_is_valid()
