@@ -12,4 +12,4 @@ enum BuildablePlacement {
 @export var placement: BuildablePlacement = BuildablePlacement.SINGLE
 @export var mesh: Mesh
 @export var scene: PackedScene
-@export var scene_offset: Vector3 = Vector3.ZERO
+@export var scene_offset: Vector3i = Vector3i.ZERO

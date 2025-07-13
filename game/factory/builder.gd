@@ -6,21 +6,23 @@ enum BuilderState {
   PLACING,
 }
 
+enum PlacingPoint {
+  START,
+  END
+}
+
 const OUTPUT_NODE_NAME: String = "buildables"
-const GHOST_COLOR_VALID: Color = Color("#156ed47f")
-const GHOST_COLOR_INVALID: Color = Color("#d4156e7f")
 
 @export var ghost_material: Material
 
 var state: BuilderState = BuilderState.INACTIVE
-
-var buildable_resource: BuildableResource
-var buildable_ghost: MeshInstance3D
-@onready var buildable_ghost_area: Area3D = $"GhostArea"
-var buildable_ghost_area_shape: BoxShape3D
+var placing_point: PlacingPoint = PlacingPoint.START
+var points: Array[Vector3i] = [Vector3i.ZERO, Vector3i.ZERO]
 
 var valid_placement: bool = false
-var ghost_rotation: int = 0
+
+var buildable_resource: BuildableResource
+var builder_ghost: BuilderGhost = null
 
 func set_state(new_state: BuilderState) -> void:
   if new_state == state:
@@ -51,6 +53,7 @@ func set_buildable(buildable: BuildableResource) -> void:
     push_error("Cannot set null buildable resource")
     return
     
+  # todo: allow switching buildable while in PLACING state
   buildable_resource = buildable
 
   set_state(BuilderState.PLACING)
@@ -59,26 +62,10 @@ func can_place() -> bool:
   if state != BuilderState.PLACING:
     return false
 
-  if not buildable_resource or not buildable_ghost:
-    push_error("Cannot place without buildable resource or ghost")
-    return false
-
   if not is_colliding():
     return false
  
   return valid_placement
-
-func check_valid_placement():
-  if not buildable_ghost_area:
-    push_error("Buildable ghost area is null, cannot check valid placement")
-    return false
-
-  var overlapping_ghost_areas: Array[Area3D] = buildable_ghost_area.get_overlapping_areas()
-  var overlapping_ghost_bodies: Array[Node3D] = buildable_ghost_area.get_overlapping_bodies()
-
-  # todo: check that all patches are of same type
-  valid_placement = overlapping_ghost_areas.size() > 0
-  valid_placement = valid_placement and overlapping_ghost_bodies.size() == 0
 
 func place_building() -> void:
   if not can_place():
@@ -100,7 +87,9 @@ func place_building() -> void:
     return
 
   buildables_root.add_child(building)
-  building.global_transform.origin = buildable_ghost.global_transform.origin - buildable_resource.scene_offset
+
+  # todo take pos from points[0]
+  # building.global_transform.origin = buildable_ghost.global_transform.origin - buildable_resource.scene_offset
 
   set_state(BuilderState.INACTIVE)
 
@@ -109,11 +98,10 @@ func place_building() -> void:
 #
 
 func clear_ghost() -> void:
-  if buildable_ghost:
-    get_tree().root.remove_child(buildable_ghost)
-    buildable_ghost.queue_free()
-    buildable_ghost = null
-    buildable_ghost_area.monitoring = false
+  if builder_ghost:
+    get_tree().root.remove_child(builder_ghost)
+    builder_ghost.queue_free()
+    builder_ghost = null
 
 func create_ghost() -> void:
   if not buildable_resource:
@@ -122,55 +110,27 @@ func create_ghost() -> void:
 
   clear_ghost()
 
-  buildable_ghost = MeshInstance3D.new()
-  buildable_ghost.mesh = buildable_resource.mesh
-  buildable_ghost.visible = false
-  buildable_ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-  buildable_ghost.material_override = ghost_material
+  builder_ghost = BuilderGhost.new()
+  builder_ghost.name = "BuilderGhost"
 
-  get_tree().root.add_child(buildable_ghost)
+  get_tree().root.add_child(builder_ghost)
 
-  buildable_ghost_area_shape = NodeTools.get_collision_shape(buildable_ghost_area).shape as BoxShape3D
-  print(buildable_ghost_area_shape)
+  builder_ghost.create_ghost(BuilderGhost.GhostMode.MESH, buildable_resource.mesh, ghost_material)
   
-func place_ghost(ghost_position: Vector3) -> void:
-  if not buildable_ghost:
+func place_ghost() -> void:
+  if not builder_ghost:
     push_error("Buildable ghost is null, cannot set ghost_position")
     return
 
-  ghost_position.x = int(ghost_position.x)
-  ghost_position.y = int(ghost_position.y)
-  ghost_position.z = int(ghost_position.z)
-
-  buildable_ghost.global_transform.origin = ghost_position + buildable_resource.scene_offset
-  buildable_ghost.visible = true
-
-  var ghost_aabb = buildable_ghost.get_aabb()
-  
-  buildable_ghost_area.global_transform.origin = ghost_position + buildable_resource.scene_offset
-  buildable_ghost_area.global_transform.origin.y += ghost_aabb.size.y * 0.5
-  buildable_ghost_area.global_rotation = Vector3.ZERO
-
-  buildable_ghost_area_shape.extents = ghost_aabb.size * 0.5
-
-  check_valid_placement()
+  builder_ghost.update_ghost(points, buildable_resource.scene_offset)
   
 func show_ghost() -> void:
-  if buildable_ghost:
-    buildable_ghost.visible = true
-    buildable_ghost_area.monitoring = true
-
-    if valid_placement:
-      (buildable_ghost.material_override as StandardMaterial3D).albedo_color = GHOST_COLOR_VALID
-      (buildable_ghost.material_override as StandardMaterial3D).emission = GHOST_COLOR_VALID
-    else:
-      (buildable_ghost.material_override as StandardMaterial3D).albedo_color = GHOST_COLOR_INVALID
-      (buildable_ghost.material_override as StandardMaterial3D).emission = GHOST_COLOR_INVALID
+  if builder_ghost:
+    builder_ghost.show_ghost()
 
 func hide_ghost() -> void:
-  if buildable_ghost:
-    buildable_ghost.visible = false
-    buildable_ghost_area.monitoring = false
+  if builder_ghost:
+    builder_ghost.hide_ghost()
 
 #
 # logic
@@ -184,7 +144,17 @@ func _physics_process(_delta: float) -> void:
   if state == BuilderState.PLACING:
     show_ghost()
     var target_point: Vector3 = get_collision_point()
-    place_ghost(target_point)
+
+    target_point.x = int(target_point.x)
+    target_point.y = int(target_point.y)
+    target_point.z = int(target_point.z)
+
+    if placing_point == PlacingPoint.START:
+      points[0] = Vector3i(target_point)
+    else:
+      points[1] = Vector3i(target_point)
+
+    place_ghost()
 
 func _input(event: InputEvent) -> void:
   if event.is_action_pressed("player_build"):

@@ -9,7 +9,7 @@ const ITEM_SIZE: float = 0.5
 
 @export var initial_item: ItemResource
 @export var belt_length: float = 1.0
-var points: Array[Vector3i] = []
+@export var points: Array[Vector3i] = []
 
 var items_per_second: float = ITEMS_PER_MINUTE / 60.0
 # format: { item: ItemResource, age: float }

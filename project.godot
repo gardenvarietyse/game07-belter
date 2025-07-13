@@ -99,6 +99,10 @@ player_wheel_up={
 
 [layer_names]
 
+3d_render/layer_1="WORLD"
+3d_render/layer_2="BUILDABLE"
+3d_render/layer_3="PLAYER"
+3d_render/layer_4="NPC"
 3d_physics/layer_1="WORLD"
 3d_physics/layer_2="PLAYER"
 3d_physics/layer_3="NPC"
