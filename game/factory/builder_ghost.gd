@@ -2,13 +2,12 @@ class_name BuilderGhost
 extends Node3D
 
 enum GhostMode {
-  # ghost displays a single mesh at some location
   MESH,
-  # ghost is a scene whose root has an Array[Vector3] called points
-  SCENE_POINTS,
+  BELT,
 }
 
 const BASIC_MESH_GHOST_SCENE: PackedScene = preload("res://game/factory/buildable/basic_mesh_ghost.tscn")
+const BELT_GHOST_SCENE: PackedScene = preload("res://game/belt/prefab/belt.tscn")
 
 signal placement_valid
 signal placement_invalid
@@ -21,7 +20,6 @@ func on_placement_invalid() -> void:
 
 var _ghost_mode: GhostMode = GhostMode.MESH
 var ghost_instance: Node3D = null
-var ghost_material: StandardMaterial3D = null
 var ghost_mode: GhostMode:
   get:
     return _ghost_mode
@@ -57,7 +55,7 @@ func hide_ghost() -> void:
   if ghost_instance:
     ghost_instance.visible = false
 
-func create_ghost(mode: GhostMode, buildable: BuildableResource) -> void:
+func create_ghost(buildable: BuildableResource) -> void:
   if _ghost_ready:
     push_error("Cannot create ghost after it has been initialized")
     return
@@ -66,9 +64,9 @@ func create_ghost(mode: GhostMode, buildable: BuildableResource) -> void:
     push_error("Cannot create ghost without buildable resource")
     return
 
-  _ghost_mode = mode
+  _ghost_mode = buildable.ghost_mode
 
-  if mode == GhostMode.MESH:
+  if _ghost_mode == GhostMode.MESH:
     ghost_instance = BASIC_MESH_GHOST_SCENE.instantiate() as BasicMeshGhost
     if not ghost_instance:
       push_error("Failed to instantiate BasicMeshGhost")
@@ -84,11 +82,18 @@ func create_ghost(mode: GhostMode, buildable: BuildableResource) -> void:
 
     ghost_instance.init()
 
-  elif mode == GhostMode.SCENE_POINTS:
-    print("SCENE_POINTS not implemented!!!")
-    return
+  elif _ghost_mode == GhostMode.BELT:
+    ghost_instance = BELT_GHOST_SCENE.instantiate() as Belt
+    if not ghost_instance:
+      push_error("Failed to instantiate Belt ghost")
+      return
+
+    ghost_instance.visible = true
+
+    add_child(ghost_instance)
+
   else:
-    push_error("Unknown GhostMode: %s" % str(mode))
+    push_error("Unknown GhostMode: %s" % str(_ghost_mode))
     return
 
   _ghost_ready = true
@@ -109,8 +114,8 @@ func rotate_ghost(ccw: bool) -> void:
     push_error("Ghost is not ready, cannot rotate")
     return
 
-  if ghost_mode == GhostMode.SCENE_POINTS:
-    push_error("Cannot rotate ghost in SCENE_POINTS mode")
+  if ghost_mode == GhostMode.BELT:
+    push_error("Cannot rotate ghost in BELT mode")
     return
 
   if not ghost_instance:
@@ -133,8 +138,8 @@ func build(root: Node3D) -> void:
     push_error("Root node is null, cannot build")
     return
 
-  if not "build" in ghost_instance:
-    push_error("Ghost instance does not have 'build' method")
-    return
-
-  ghost_instance.build(root)
+  if "build" in ghost_instance:
+    ghost_instance.build(root)
+  else:
+    ghost_instance.get_parent().remove_child(ghost_instance)
+    root.add_child(ghost_instance)

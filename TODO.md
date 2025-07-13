@@ -1,5 +1,7 @@
 # tech
 
+- belt builder ghost scene with material etc
+
 - belt: use RefCounted over Node3D?
 
 - belt attachment points [input, output]

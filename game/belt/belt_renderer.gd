@@ -70,15 +70,26 @@ func update_items() -> void:
 
       var piece = item_nodes[i] as Node3D
       piece.global_position.z = - progress * belt.belt_length
-  
+
+func render_single_piece() -> void:
+  if belt.points.size() == 0:
+    return
+
+  var start: Vector3 = belt.points[0]
+  var piece: Node3D = BELT_TIER1.instantiate()
+
+  piece.add_to_group("belt_piece")
+  add_child(piece)
+
+  piece.global_position = Vector3(start)
+
 func update_belt_pieces() -> void:
   var belt_pieces = NodeTools.find_all(self, func(child): return child.is_in_group("belt_piece"))
   for belt_piece in belt_pieces:
     remove_child(belt_piece)
     belt_piece.queue_free()
 
-  if not belt.points or belt.points.size() < 2:
-    push_error("Belt must have at least two points")
+  if not belt.points:
     return
 
   var last_segment_direction: Vector3 = Vector3.ZERO
@@ -89,7 +100,7 @@ func update_belt_pieces() -> void:
     var segment_length: float = start.distance_to(end)
 
     if segment_length <= 0:
-      push_error("Segment length must be greater than zero")
+      render_single_piece()
       return
     
     var is_first_segment: bool = i == 0
@@ -99,6 +110,7 @@ func update_belt_pieces() -> void:
     var z: float = start.z
 
     var segment_direction = (end - start).normalized()
+    segment_direction.y = 0
 
     if segment_direction.x != 0 and segment_direction.x * last_segment_direction.x == -1:
       push_error("Belt segments cannot connect in opposing directions")

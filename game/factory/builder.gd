@@ -6,6 +6,11 @@ enum BuilderState {
   PLACING,
 }
 
+enum BuildablePlacement {
+  SINGLE,
+  START_END,
+}
+
 enum PlacingPoint {
   START,
   END
@@ -35,6 +40,9 @@ func set_state(new_state: BuilderState) -> void:
     })
 
     buildable_resource = null
+    placing_point = PlacingPoint.START
+    valid_placement = false
+
     clear_ghost()
   elif state == BuilderState.PLACING:
     SignalBus.emit(Interactable.SET_MESSAGE, {
@@ -66,9 +74,8 @@ func can_place() -> bool:
   return valid_placement
 
 func build() -> void:
-  if not can_place():
-    return
-
+  # if not can_place():
+  #   return
   var buildables_root: Node3D = owner.get_node_or_null(OUTPUT_NODE_NAME) as Node3D
   if not buildables_root:
     buildables_root = Node3D.new()
@@ -112,7 +119,7 @@ func create_ghost() -> void:
   builder_ghost.placement_valid.connect(placement_valid)
   builder_ghost.placement_invalid.connect(placement_invalid)
 
-  builder_ghost.create_ghost(BuilderGhost.GhostMode.MESH, buildable_resource)
+  builder_ghost.create_ghost(buildable_resource)
   
 func place_ghost() -> void:
   if not builder_ghost:
@@ -144,11 +151,18 @@ func _physics_process(_delta: float) -> void:
 
     target_point.x = floor(target_point.x)
     target_point.z = floor(target_point.z)
-
+    
     if placing_point == PlacingPoint.START:
       points[0] = target_point
+      points[1] = target_point
     else:
       points[1] = target_point
+      # confine to cardinal directions
+      if abs(points[1].x - points[0].x) > abs(points[1].z - points[0].z):
+        points[1].z = points[0].z
+      else:
+        points[1].x = points[0].x
+
 
     place_ghost()
 
@@ -162,17 +176,46 @@ func _input(event: InputEvent) -> void:
     elif state == BuilderState.PLACING:
       set_state(BuilderState.INACTIVE)
       return
+
   elif event is InputEventKey:
     var key_event: InputEventKey = event as InputEventKey
     if key_event.is_pressed() and key_event.keycode == KEY_B:
       var belt: BuildableResource = load("res://game/factory/buildable/belt_v1.buildable.tres")
       set_buildable(belt)
+
   elif event.is_action_pressed("wheel_down"):
     if builder_ghost:
       builder_ghost.rotate_ghost(true)
+
   elif event.is_action_pressed("wheel_up"):
     if builder_ghost:
       builder_ghost.rotate_ghost(false)
 
-  elif event.is_action_pressed("player_fire"):
-    build()
+  elif event.is_action_pressed("player_lmb"):
+    if not buildable_resource:
+      return
+
+    print("left click")
+    if buildable_resource.placement == Builder.BuildablePlacement.SINGLE:
+      build()
+    elif buildable_resource.placement == Builder.BuildablePlacement.START_END:
+      if placing_point == PlacingPoint.START:
+        print("start placed")
+        placing_point = PlacingPoint.END
+      else:
+        print("end placed; building")
+        build()
+    else:
+      push_error("Unknown BuildablePlacement: %s" % str(buildable_resource.placement))
+
+  elif event.is_action_pressed("player_rmb"):
+    if state == BuilderState.PLACING:
+      set_state(BuilderState.INACTIVE)
+      return
+
+    clear_ghost()
+    buildable_resource = null
+    SignalBus.emit(Interactable.SET_MESSAGE, {
+      "message": "",
+      "prio": 2,
+    })

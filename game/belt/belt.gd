@@ -104,7 +104,7 @@ func take_item() -> ItemResource:
 
 func update_belt_length() -> void:
   if not _points or _points.size() < 2:
-    push_error("Belt must have at least two points")
+    _length = _points.size()
     return
 
   var new_belt_length: float = 0.0
