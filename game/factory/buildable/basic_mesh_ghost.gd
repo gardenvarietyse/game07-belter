@@ -24,7 +24,6 @@ func init() -> void:
     return
 
   mesh_instance.mesh = buildable_resource.mesh
-  mesh_instance.material_override = material
 
   _ready = true
 
@@ -37,7 +36,8 @@ func _process(_delta: float) -> void:
   if not mesh_instance or not ghost_area:
     return
 
-  self.global_position = Vector3(points[0]) + (self.global_transform.basis * buildable_resource.scene_offset)
+  self.global_position = points[0]
+  self.mesh_instance.position = self.global_transform.basis * buildable_resource.scene_offset
 
   update_ghost_area()
   update_placement_is_valid()
@@ -65,16 +65,16 @@ func update_placement_is_valid() -> void:
   valid_placement = valid_placement and ghost_area.get_overlapping_bodies().size() == 0
 
   if valid_placement:
-    if material:
-      material.albedo_color = GHOST_COLOR_VALID
-      material.emission = GHOST_COLOR_VALID
+    if mesh_instance.material_override:
+      mesh_instance.material_override.albedo_color = GHOST_COLOR_VALID
+      mesh_instance.material_override.emission = GHOST_COLOR_VALID
 
     placement_valid.emit()
 
   else:
-    if material:
-      material.albedo_color = GHOST_COLOR_INVALID
-      material.emission = GHOST_COLOR_INVALID
+    if mesh_instance.material_override:
+      mesh_instance.material_override.albedo_color = GHOST_COLOR_INVALID
+      mesh_instance.material_override.emission = GHOST_COLOR_INVALID
 
     placement_invalid.emit()
 
@@ -132,5 +132,5 @@ func build(root: Node3D) -> void:
   root.add_child(building)
 
   building.name = buildable_resource.name
-  building.global_transform.origin = Vector3(points[0])
+  building.global_transform.origin = points[0]
   building.global_transform.basis = mesh_instance.global_transform.basis

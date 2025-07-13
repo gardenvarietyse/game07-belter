@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=35 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -21,7 +21,6 @@
 [ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
 [ext_resource type="Script" uid="uid://bihowsdndph3u" path="res://code/character/ray_interactor.gd" id="18_thfgo"]
 [ext_resource type="Script" uid="uid://oxorgv1ivkwb" path="res://game/factory/builder.gd" id="20_qw225"]
-[ext_resource type="Material" uid="uid://busjx0vhb3wd6" path="res://game/factory/buildable/build_ghost.material.tres" id="21_d52pl"]
 [ext_resource type="PackedScene" uid="uid://b50lkv1wqq73t" path="res://game/belt/prefab/belt.tscn" id="22_yxdr3"]
 [ext_resource type="PackedScene" uid="uid://c1w4vbw4l3g0a" path="res://game/machine/miner_v1/miner_v1.prefab.tscn" id="24_thfgo"]
 [ext_resource type="PackedScene" uid="uid://dafkw51k3djy0" path="res://game/resource/pink_patch.tscn" id="25_5fywg"]
@@ -322,7 +321,6 @@ metadata/_custom_type_script = "uid://bihowsdndph3u"
 [node name="Builder" type="RayCast3D" parent="player/MouseLook"]
 target_position = Vector3(0, 0, -10)
 script = ExtResource("20_qw225")
-ghost_material = ExtResource("21_d52pl")
 metadata/_custom_type_script = "uid://oxorgv1ivkwb"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="player"]

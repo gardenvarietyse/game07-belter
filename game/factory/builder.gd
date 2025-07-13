@@ -13,8 +13,6 @@ enum PlacingPoint {
 
 const OUTPUT_NODE_NAME: String = "buildables"
 
-@export var ghost_material: Material
-
 var state: BuilderState = BuilderState.INACTIVE
 var placing_point: PlacingPoint = PlacingPoint.START
 var points: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
@@ -77,21 +75,7 @@ func build() -> void:
     buildables_root.name = OUTPUT_NODE_NAME
     owner.add_child(buildables_root)
 
-  # if not buildable_resource.scene:
-  #   push_error("Buildable resource has no scene to instantiate")
-  #   return
-
-  # var building: Node3D = buildable_resource.scene.instantiate()
-  # if not building:
-  #   push_error("Failed to instantiate buildable resource")
-  #   return
-
   builder_ghost.build(buildables_root)
-  # buildables_root.add_child(building)
-
-  # building.global_transform.origin = Vector3(points[0])
-  # # todo: temp until we have dedicated ghost nodes
-  # building.global_transform.basis = builder_ghost.ghost_instance.global_transform.basis
   set_state(BuilderState.INACTIVE)
 
 #
@@ -128,14 +112,14 @@ func create_ghost() -> void:
   builder_ghost.placement_valid.connect(placement_valid)
   builder_ghost.placement_invalid.connect(placement_invalid)
 
-  builder_ghost.create_ghost(BuilderGhost.GhostMode.MESH, buildable_resource, ghost_material)
+  builder_ghost.create_ghost(BuilderGhost.GhostMode.MESH, buildable_resource)
   
 func place_ghost() -> void:
   if not builder_ghost:
     push_error("Buildable ghost is null, cannot set ghost_position")
     return
 
-  builder_ghost.update_ghost(points, buildable_resource.scene_offset)
+  builder_ghost.update_ghost(points)
   
 func show_ghost() -> void:
   if builder_ghost:
@@ -158,9 +142,8 @@ func _physics_process(_delta: float) -> void:
     show_ghost()
     var target_point: Vector3 = get_collision_point()
 
-    # round to .5
-    target_point.x = floor(target_point.x * 2) / 2
-    target_point.z = floor(target_point.z * 2) / 2
+    target_point.x = floor(target_point.x)
+    target_point.z = floor(target_point.z)
 
     if placing_point == PlacingPoint.START:
       points[0] = target_point
