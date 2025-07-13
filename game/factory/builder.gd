@@ -131,6 +131,7 @@ func create_ghost() -> void:
   get_tree().root.add_child(buildable_ghost)
 
   buildable_ghost_area_shape = NodeTools.get_collision_shape(buildable_ghost_area).shape as BoxShape3D
+  print(buildable_ghost_area_shape)
   
 func place_ghost(ghost_position: Vector3) -> void:
   if not buildable_ghost:
@@ -195,6 +196,11 @@ func _input(event: InputEvent) -> void:
     elif state == BuilderState.PLACING:
       set_state(BuilderState.INACTIVE)
       return
+  elif event is InputEventKey:
+    var key_event: InputEventKey = event as InputEventKey
+    if key_event.is_pressed() and key_event.keycode == KEY_B:
+      var belt: BuildableResource = load("res://game/factory/buildable/belt_v1.buildable.tres")
+      set_buildable(belt)
 
   elif event.is_action_pressed("player_fire"):
     place_building()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=36 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -18,11 +18,10 @@
 [ext_resource type="ArrayMesh" uid="uid://7h13ignvdrjq" path="res://game/belt/belt_mesh_belt_top_straight_1m.res" id="10_wig55"]
 [ext_resource type="Script" uid="uid://b53fm0vvgbhds" path="res://game/belt/material/belt_animator.gd" id="11_wig55"]
 [ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
-[ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/belt/belt.gd" id="15_ip1ob"]
-[ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="16_atndi"]
 [ext_resource type="Script" uid="uid://bihowsdndph3u" path="res://code/character/ray_interactor.gd" id="18_thfgo"]
 [ext_resource type="Script" uid="uid://oxorgv1ivkwb" path="res://game/factory/builder.gd" id="20_qw225"]
 [ext_resource type="Material" uid="uid://busjx0vhb3wd6" path="res://game/machine/build_ghost.material.tres" id="21_d52pl"]
+[ext_resource type="PackedScene" uid="uid://b50lkv1wqq73t" path="res://game/belt/prefab/belt.tscn" id="22_yxdr3"]
 [ext_resource type="PackedScene" uid="uid://c1w4vbw4l3g0a" path="res://game/machine/prefab/miner_v1.tscn" id="24_thfgo"]
 [ext_resource type="PackedScene" uid="uid://dafkw51k3djy0" path="res://game/resource/pink_patch.tscn" id="25_5fywg"]
 
@@ -312,18 +311,10 @@ shape = SubResource("BoxShape3D_5fywg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90175, 0)
 mesh = SubResource("CapsuleMesh_hf5nt")
 
-[node name="Belt" type="Node3D" parent="."]
-script = ExtResource("15_ip1ob")
-belt_length = 10.0
-metadata/_custom_type_script = "uid://cxaet3e6qeps6"
+[node name="Belt" parent="." instance=ExtResource("22_yxdr3")]
 
-[node name="BeltRenderer" type="Node3D" parent="Belt"]
-script = ExtResource("16_atndi")
-metadata/_custom_type_script = "uid://ck54r48e05h8o"
-
-[node name="MinerV1" parent="." node_paths=PackedStringArray("target") instance=ExtResource("24_thfgo")]
+[node name="MinerV1" parent="." instance=ExtResource("24_thfgo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
-target = NodePath("../Belt")
 
 [node name="PinkPatch" parent="." instance=ExtResource("25_5fywg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)

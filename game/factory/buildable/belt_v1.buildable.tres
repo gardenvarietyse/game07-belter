@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildableResource" load_steps=4 format=3 uid="uid://djcsgx0eoyw0t"]
+
+[ext_resource type="ArrayMesh" uid="uid://dt7dhrg3330ru" path="res://game/belt/belt_representation.res" id="1_vp0cj"]
+[ext_resource type="PackedScene" uid="uid://b50lkv1wqq73t" path="res://game/belt/prefab/belt.tscn" id="2_vp0cj"]
+[ext_resource type="Script" uid="uid://cbnshf63sh55d" path="res://game/factory/buildable/buildable_resource.gd" id="3_8nmrd"]
+
+[resource]
+script = ExtResource("3_8nmrd")
+name = "Belt v1"
+description = "Basic miner; produces resources at 30/min"
+placement = 1
+mesh = ExtResource("1_vp0cj")
+scene = ExtResource("2_vp0cj")
+scene_offset = Vector3(0.5, 0, -0.5)
+metadata/_custom_type_script = "uid://cbnshf63sh55d"
