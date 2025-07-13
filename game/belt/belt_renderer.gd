@@ -25,7 +25,7 @@ func _ready() -> void:
     push_error("BeltRenderer must be a child of a Belt node")
     return
 
-  belt.ready.connect(init)
+  belt.points_updated.connect(update_belt_pieces)
 
 func _process(_delta: float) -> void:
   if not renderer_ready:
@@ -55,11 +55,6 @@ func create_belt_items() -> void:
 
 func update_items() -> void:
   # naive shit for now
-  # var label_nodes = NodeTools.find_all(self, func(child): return child.is_in_group("belt_label"))
-  # if label_nodes.size() != belt.items.size():
-  #   for label_node in label_nodes:
-  #     remove_child(label_node)
-  #     label_node.queue_free()
   var item_nodes = NodeTools.find_all(self, func(child): return child.is_in_group("belt_item"))
   if item_nodes.size() != belt.items.size():
     # clear all children
@@ -75,11 +70,13 @@ func update_items() -> void:
 
       var piece = item_nodes[i] as Node3D
       piece.global_position.z = - progress * belt.belt_length
-
-      # var label = label_nodes[i] as Label3D
-      # label.position.z = - progress * belt.belt_length
   
-func init() -> void:
+func update_belt_pieces() -> void:
+  var belt_pieces = NodeTools.find_all(self, func(child): return child.is_in_group("belt_piece"))
+  for belt_piece in belt_pieces:
+    remove_child(belt_piece)
+    belt_piece.queue_free()
+
   if not belt.points or belt.points.size() < 2:
     push_error("Belt must have at least two points")
     return
@@ -141,22 +138,9 @@ func init() -> void:
           push_error("Unknown segment direction: %s" % segment_direction)
 
       if is_corner and is_left_turn(segment_direction, last_segment_direction):
-        print("   left turn (%d, %d)" % [i, j])
         piece_root.scale.z = -1
-
-      # add_label(piece, i, "%d|%d" % [i, j])
 
     last_segment_direction = segment_direction
 
   create_belt_items()
   renderer_ready = true
-
-func add_label(piece: Node3D, y_offset: float, text: String) -> void:
-  var label: Label3D = Label3D.new()
-
-  label.text = text
-  label.position = piece.global_position
-  label.position.y += 1 + 0.2 * y_offset
-
-  label.add_to_group("belt_label")
-  add_child(label)
