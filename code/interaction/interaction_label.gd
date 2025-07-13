@@ -6,7 +6,6 @@ func _ready() -> void:
   SignalBus.connect_signal(Interactable.SET_MESSAGE, set_message)
 
 func set_message(data: Dictionary) -> void:
-  print("set_message: %s" % str(data))
   var message: String = data.get("message", "")
   var prio: int = data.get("prio", 0)
 

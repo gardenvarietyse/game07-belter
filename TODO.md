@@ -5,6 +5,8 @@
   - takes points[], rotation
   - build() func to instantiate
 
+- belt attachment points [input, output]
+
 - generate dynamic collision for belts based on length
 
 # game ideas

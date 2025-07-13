@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://bybnuq4f7uye1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q8p51"]
+
+[node name="BasicMeshGhost" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 64
+collision_mask = 30
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_q8p51")
