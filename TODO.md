@@ -1,9 +1,6 @@
 # tech
 
-- buildable ghost prefabs
-
-  - takes points[], rotation
-  - build() func to instantiate
+- belt: use RefCounted over Node3D?
 
 - belt attachment points [input, output]
 

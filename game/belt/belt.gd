@@ -7,8 +7,7 @@ const ITEM_SIZE: float = 0.5
 
 @export var target: Node3D
 
-@export var initial_item: ItemResource
-@export var belt_length: float = 1.0
+@export var belt_length: float = -1.0
 @export var points: Array[Vector3] = []
 
 var items_per_second: float = ITEMS_PER_MINUTE / 60.0
@@ -28,7 +27,7 @@ static func make_belt(_points: Array[Vector3]) -> Belt:
     var end: Vector3 = _points[i + 1]
     new_belt_length += start.distance_to(end)
 
-  belt.points = _points.duplicate()
+  belt.points = _points.duplicate(true)
   belt.belt_length = new_belt_length
 
   return belt
@@ -88,23 +87,6 @@ func take_item() -> ItemResource:
 #
 # logic
 #
-
-func _ready() -> void:
-  points = [
-    Vector3(
-      int(transform.origin.x),
-      int(transform.origin.y),
-      int(transform.origin.z)
-    ),
-    Vector3(
-      int(transform.origin.x) + int(belt_length),
-      int(transform.origin.y),
-      int(transform.origin.z)
-    ),
-  ]
-
-  if initial_item:
-    push_item(initial_item)
 
 func _process(delta: float) -> void:
   if target and items.size() > 0 and items[items.size() - 1].age >= belt_length:

@@ -33,6 +33,7 @@ import/blender/enabled=false
 [global_group]
 
 resource_patch=""
+player=""
 
 [input]
 

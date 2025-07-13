@@ -1,10 +1,23 @@
 class_name BeltRenderer
 extends Node3D
 
+# todo: belt tier resources
 const BELT_TIER1: PackedScene = preload("res://game/belt/prefab/belt_straight_tier1.tscn")
+const BELT_CORNER_TIER1: PackedScene = preload("res://game/belt/prefab/belt_corner_tier1.tscn")
 
 var belt: Belt
-var belt_ready: bool = false
+var renderer_ready: bool = false
+
+static func is_left_turn(segment_direction: Vector3, last_segment_direction: Vector3) -> bool:
+  if segment_direction == last_segment_direction:
+    return false
+
+  var a = Vector2(last_segment_direction.x, last_segment_direction.z)
+  var b = Vector2(segment_direction.x, segment_direction.z)
+
+  var cross = a.x * b.y - a.y * b.x
+
+  return cross < 0
 
 func _ready() -> void:
   belt = get_parent() as Belt
@@ -15,12 +28,12 @@ func _ready() -> void:
   belt.ready.connect(init)
 
 func _process(_delta: float) -> void:
-  if not belt_ready:
+  if not renderer_ready:
     return
 
   update_items()
 
-func create_belt_pieces() -> void:
+func create_belt_items() -> void:
   for item_data in belt.items:
     if not item_data or not item_data.item.representation:
       push_error("Item or its representation is null", item_data)
@@ -54,14 +67,14 @@ func update_items() -> void:
       remove_child(item_node)
       item_node.queue_free()
 
-    create_belt_pieces()
+    create_belt_items()
   else:
     for i in range(belt.items.size()):
       var item = belt.items[i]
       var progress = item.age / belt.belt_length
 
       var piece = item_nodes[i] as Node3D
-      piece.position.z = - progress * belt.belt_length
+      piece.global_position.z = - progress * belt.belt_length
 
       # var label = label_nodes[i] as Label3D
       # label.position.z = - progress * belt.belt_length
@@ -71,6 +84,8 @@ func init() -> void:
     push_error("Belt must have at least two points")
     return
 
+  var last_segment_direction: Vector3 = Vector3.ZERO
+
   for i in range(belt.points.size() - 1):
     var start: Vector3 = belt.points[i]
     var end: Vector3 = belt.points[i + 1]
@@ -78,16 +93,70 @@ func init() -> void:
 
     if segment_length <= 0:
       push_error("Segment length must be greater than zero")
-      continue
+      return
+    
+    var is_first_segment: bool = i == 0
 
     var x: float = start.x
     var y: float = start.y
     var z: float = start.z
 
+    var segment_direction = (end - start).normalized()
+
+    if segment_direction.x != 0 and segment_direction.x * last_segment_direction.x == -1:
+      push_error("Belt segments cannot connect in opposing directions")
+      return
+    if segment_direction.z != 0 and segment_direction.z * last_segment_direction.z == -1:
+      push_error("Belt segments cannot connect in opposing directions")
+      return
+
+    var same_direction: bool = segment_direction == last_segment_direction
+    var starts_with_corner: bool = false
+    if not is_first_segment and not same_direction:
+      starts_with_corner = true
+
     for j in range(segment_length):
-      var piece: Node3D = BELT_TIER1.instantiate()
-      piece.transform.origin = Vector3(x, y, z - j)
+      var is_corner: bool = starts_with_corner and j == 0
+      var piece: Node3D = (BELT_CORNER_TIER1 if is_corner else BELT_TIER1).instantiate()
+
+      piece.add_to_group("belt_piece")
       add_child(piece)
 
-  create_belt_pieces()
-  belt_ready = true
+      piece.global_position = Vector3(x, y, z) + segment_direction * j
+      if is_corner:
+        piece.global_position += Vector3(0, 0, 1)
+
+      var piece_root: Node3D = piece.get_node("root")
+
+      match segment_direction:
+        Vector3.RIGHT:
+          piece_root.rotation.y = 0
+        Vector3.LEFT:
+          piece_root.rotation.y = PI
+        Vector3.FORWARD:
+          piece_root.rotation.y = PI / 2
+        Vector3.BACK:
+          piece_root.rotation.y = - PI / 2
+        _:
+          push_error("Unknown segment direction: %s" % segment_direction)
+
+      if is_corner and is_left_turn(segment_direction, last_segment_direction):
+        print("   left turn (%d, %d)" % [i, j])
+        piece_root.scale.z = -1
+
+      # add_label(piece, i, "%d|%d" % [i, j])
+
+    last_segment_direction = segment_direction
+
+  create_belt_items()
+  renderer_ready = true
+
+func add_label(piece: Node3D, y_offset: float, text: String) -> void:
+  var label: Label3D = Label3D.new()
+
+  label.text = text
+  label.position = piece.global_position
+  label.position.y += 1 + 0.2 * y_offset
+
+  label.add_to_group("belt_label")
+  add_child(label)

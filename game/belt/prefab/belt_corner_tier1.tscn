@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://c2au7qq0dibsr"]
+
+[ext_resource type="Material" uid="uid://opce1q8db1n5" path="res://game/belt/material/belt_frame.material.tres" id="1_ioq6c"]
+[ext_resource type="ArrayMesh" uid="uid://cvdl0pi0bjn2v" path="res://game/belt/belt_mesh_belt_right_1m.res" id="2_ioq6c"]
+[ext_resource type="Material" uid="uid://c0m4a2gnns0ib" path="res://game/belt/material/belt_top.material.tres" id="3_wlvlo"]
+[ext_resource type="ArrayMesh" uid="uid://bjctmqitdv2ng" path="res://game/belt/belt_mesh_belt_top_right_1m.res" id="4_yuhmn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slpbg"]
+size = Vector3(1, 0.698145, 1)
+
+[node name="BeltStraightTier1" type="Node3D"]
+
+[node name="root" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="frame" type="MeshInstance3D" parent="root"]
+material_override = ExtResource("1_ioq6c")
+mesh = ExtResource("2_ioq6c")
+skeleton = NodePath("../..")
+
+[node name="belt" type="MeshInstance3D" parent="root"]
+material_override = ExtResource("3_wlvlo")
+mesh = ExtResource("4_yuhmn")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 70
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.501953, 0.35239, -0.502441)
+shape = SubResource("BoxShape3D_slpbg")
