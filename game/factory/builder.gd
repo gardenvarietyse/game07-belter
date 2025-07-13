@@ -17,7 +17,7 @@ const OUTPUT_NODE_NAME: String = "buildables"
 
 var state: BuilderState = BuilderState.INACTIVE
 var placing_point: PlacingPoint = PlacingPoint.START
-var points: Array[Vector3i] = [Vector3i.ZERO, Vector3i.ZERO]
+var points: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 
 var valid_placement: bool = false
 
@@ -89,7 +89,7 @@ func place_building() -> void:
   buildables_root.add_child(building)
 
   # todo take pos from points[0]
-  # building.global_transform.origin = buildable_ghost.global_transform.origin - buildable_resource.scene_offset
+  building.global_transform.origin = Vector3(points[0]) # - buildable_resource.scene_offset
 
   set_state(BuilderState.INACTIVE)
 
@@ -97,8 +97,17 @@ func place_building() -> void:
 # ghost management
 #
 
+func placement_valid() -> void:
+  valid_placement = true
+
+func placement_invalid() -> void:
+  valid_placement = false
+
 func clear_ghost() -> void:
   if builder_ghost:
+    builder_ghost.placement_valid.disconnect(placement_valid)
+    builder_ghost.placement_invalid.disconnect(placement_invalid)
+
     get_tree().root.remove_child(builder_ghost)
     builder_ghost.queue_free()
     builder_ghost = null
@@ -114,6 +123,9 @@ func create_ghost() -> void:
   builder_ghost.name = "BuilderGhost"
 
   get_tree().root.add_child(builder_ghost)
+
+  builder_ghost.placement_valid.connect(placement_valid)
+  builder_ghost.placement_invalid.connect(placement_invalid)
 
   builder_ghost.create_ghost(BuilderGhost.GhostMode.MESH, buildable_resource.mesh, ghost_material)
   
@@ -145,14 +157,14 @@ func _physics_process(_delta: float) -> void:
     show_ghost()
     var target_point: Vector3 = get_collision_point()
 
-    target_point.x = int(target_point.x)
-    target_point.y = int(target_point.y)
-    target_point.z = int(target_point.z)
+    # round to .5
+    target_point.x = floor(target_point.x * 2) / 2
+    target_point.z = floor(target_point.z * 2) / 2
 
     if placing_point == PlacingPoint.START:
-      points[0] = Vector3i(target_point)
+      points[0] = target_point
     else:
-      points[1] = Vector3i(target_point)
+      points[1] = target_point
 
     place_ghost()
 

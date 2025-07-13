@@ -72,8 +72,8 @@ func init() -> void:
     return
 
   for i in range(belt.points.size() - 1):
-    var start: Vector3i = belt.points[i]
-    var end: Vector3i = belt.points[i + 1]
+    var start: Vector3 = belt.points[i]
+    var end: Vector3 = belt.points[i + 1]
     var segment_length: float = start.distance_to(end)
 
     if segment_length <= 0:

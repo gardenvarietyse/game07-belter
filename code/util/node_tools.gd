@@ -48,6 +48,7 @@ static func find_all(parent: Node, predicate: Callable, ignore_list: Array[Strin
       
   return result
 
+# by u/Magodra
 static func get_node_aabb(node: Node, exclude_top_level_transform: bool = true) -> AABB:
   var bounds: AABB = AABB()
 

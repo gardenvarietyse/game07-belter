@@ -9,13 +9,13 @@ const ITEM_SIZE: float = 0.5
 
 @export var initial_item: ItemResource
 @export var belt_length: float = 1.0
-@export var points: Array[Vector3i] = []
+@export var points: Array[Vector3] = []
 
 var items_per_second: float = ITEMS_PER_MINUTE / 60.0
 # format: { item: ItemResource, age: float }
 var items: Array[Dictionary] = []
 
-static func make_belt(_points: Array[Vector3i]) -> Belt:
+static func make_belt(_points: Array[Vector3]) -> Belt:
   if _points.size() < 2:
     push_error("Belt must have at least two _points")
     return null
@@ -24,8 +24,8 @@ static func make_belt(_points: Array[Vector3i]) -> Belt:
 
   var new_belt_length: float = 0.0
   for i in range(_points.size() - 1):
-    var start: Vector3i = _points[i]
-    var end: Vector3i = _points[i + 1]
+    var start: Vector3 = _points[i]
+    var end: Vector3 = _points[i + 1]
     new_belt_length += start.distance_to(end)
 
   belt.points = _points.duplicate()
@@ -91,12 +91,12 @@ func take_item() -> ItemResource:
 
 func _ready() -> void:
   points = [
-    Vector3i(
+    Vector3(
       int(transform.origin.x),
       int(transform.origin.y),
       int(transform.origin.z)
     ),
-    Vector3i(
+    Vector3(
       int(transform.origin.x) + int(belt_length),
       int(transform.origin.y),
       int(transform.origin.z)

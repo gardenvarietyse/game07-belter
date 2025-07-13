@@ -4,7 +4,7 @@ extends Node3D
 enum GhostMode {
   # ghost displays a single mesh at some location
   MESH,
-  # ghost is a scene whose root has an Array[Vector3i] called points
+  # ghost is a scene whose root has an Array[Vector3] called points
   SCENE_POINTS,
 }
 
@@ -16,6 +16,7 @@ signal placement_invalid
 
 var _ghost_mode: GhostMode = GhostMode.MESH
 var ghost_instance: Node3D = null
+var ghost_material: StandardMaterial3D = null
 var ghost_mode: GhostMode:
   get:
     return _ghost_mode
@@ -42,6 +43,9 @@ func create_ghost_area() -> void:
     push_error("Cannot create ghost area without ghost instance")
 
   ghost_area = Area3D.new()
+  ghost_area.collision_layer = PhysicsLayer.BUILDER_GHOST
+  ghost_area.collision_mask = PhysicsLayer.BUILDABLE | PhysicsLayer.RESOURCE_PATCH | PhysicsLayer.PLAYER | PhysicsLayer.NPC
+
   var ghost_aabb = ghost_instance.get_aabb()
 
   var ghost_area_shape = CollisionShape3D.new()
@@ -96,6 +100,7 @@ func create_ghost(mode: GhostMode, representation: Variant, material: StandardMa
     return
 
   _ghost_mode = mode
+  ghost_material = material
 
   if mode == GhostMode.MESH:
     if not representation is Mesh:
@@ -134,7 +139,7 @@ func create_ghost(mode: GhostMode, representation: Variant, material: StandardMa
 
   _ghost_ready = true
 
-func update_ghost(points: Array[Vector3i], offset: Vector3i = Vector3i.ZERO) -> void:
+func update_ghost(points: Array[Vector3], offset: Vector3 = Vector3.ZERO) -> void:
   if not _ghost_ready:
     push_error("Ghost is not ready, cannot update points")
     return
@@ -149,9 +154,9 @@ func update_ghost(points: Array[Vector3i], offset: Vector3i = Vector3i.ZERO) -> 
       push_error("Ghost instance does not have 'points' property")
       return
 
-    var offset_points: Array[Vector3i] = []
+    var offset_points: Array[Vector3] = []
     for point in points:
-      offset_points.append(point + offset)
+      offset_points.append(point)
     ghost_instance.points = offset_points
 
   elif ghost_mode == GhostMode.MESH:
@@ -159,7 +164,7 @@ func update_ghost(points: Array[Vector3i], offset: Vector3i = Vector3i.ZERO) -> 
       push_error("Ghost instance is null, cannot update mesh position")
       return
 
-    ghost_instance.global_transform.origin = Vector3(points[0] + offset)
+    ghost_instance.global_transform.origin = Vector3(points[0]) + offset
   else:
     push_error("Unknown GhostMode: %s" % str(ghost_mode))
     return
@@ -172,23 +177,16 @@ func update_placement_is_valid() -> void:
     push_error("Ghost is not ready, cannot update placement validity")
     return
 
+  var overlapping_areas: int = 0
+  var overlapping_bodies: int = 0
+
   if ghost_mode == GhostMode.MESH:
     if not ghost_area:
       push_error("Ghost area is not created, cannot update placement validity")
       return
 
-    var overlapping_ghost_areas: Array[Area3D] = ghost_area.get_overlapping_areas()
-    var overlapping_ghost_bodies: Array[Node3D] = ghost_area.get_overlapping_bodies()
-
-    # todo: check that all patches are of same type
-    # .. somehow
-    var valid_placement: bool = overlapping_ghost_areas.size() > 0
-    valid_placement = valid_placement and overlapping_ghost_bodies.size() == 0
-
-    if valid_placement:
-      placement_valid.emit()
-    else:
-      placement_invalid.emit()
+    overlapping_areas = ghost_area.get_overlapping_areas().size()
+    overlapping_bodies = ghost_area.get_overlapping_bodies().size()
 
   elif ghost_mode == GhostMode.SCENE_POINTS:
     var ghost_areas: Array[Area3D] = NodeTools.find_all(ghost_instance, func(child: Node):
@@ -198,19 +196,25 @@ func update_placement_is_valid() -> void:
       return child is Node3D and not (child is Area3D)
     )
 
-    var overlapping_areas: int = 0
-    var overlapping_bodies: int = 0
-
     for area in ghost_areas:
       overlapping_areas += area.get_overlapping_areas().size()
 
     for body in ghost_bodies:
       overlapping_bodies += body.get_overlapping_bodies().size()
 
-    var valid_placement: bool = overlapping_areas > 0
-    valid_placement = valid_placement and overlapping_bodies == 0
+  var valid_placement: bool = overlapping_areas > 0
+  valid_placement = valid_placement and overlapping_bodies == 0
 
-    if valid_placement:
-      placement_valid.emit()
-    else:
-      placement_invalid.emit()
+  if valid_placement:
+    if ghost_material:
+      ghost_material.albedo_color = GHOST_COLOR_VALID
+      ghost_material.emission = GHOST_COLOR_VALID
+
+    placement_valid.emit()
+
+  else:
+    if ghost_material:
+      ghost_material.albedo_color = GHOST_COLOR_INVALID
+      ghost_material.emission = GHOST_COLOR_INVALID
+
+    placement_invalid.emit()
