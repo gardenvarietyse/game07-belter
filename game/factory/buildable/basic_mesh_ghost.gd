@@ -8,11 +8,12 @@ extends Node3D
 const GHOST_COLOR_VALID: Color = Color("#156ed49f")
 const GHOST_COLOR_INVALID: Color = Color("#d4156e9f")
 
+var _ready: bool = false
 
 @onready var mesh_instance: MeshInstance3D = $"MeshInstance3D"
 @onready var ghost_area: Area3D = $"Area3D"
 
-func _ready() -> void:
+func init() -> void:
   if not buildable_resource:
     push_error("BuildableResource is not set")
     return
@@ -25,9 +26,14 @@ func _ready() -> void:
   mesh_instance.mesh = buildable_resource.mesh
   mesh_instance.material_override = material
 
+  _ready = true
+
   # todo: dynamic collision mask
 
 func _process(_delta: float) -> void:
+  if not _ready:
+    return
+
   if not mesh_instance or not ghost_area:
     return
 
@@ -84,6 +90,10 @@ signal placement_invalid
 @export var material: Material
 
 func rotate_ghost(ccw: bool) -> void:
+  if not _ready:
+    push_error("Ghost is not ready, cannot rotate mesh")
+    return
+
   if not mesh_instance:
     push_error("MeshInstance3D is not set")
     return
@@ -97,7 +107,11 @@ func rotate_ghost(ccw: bool) -> void:
   update_ghost_area()
   update_placement_is_valid()
 
-func build() -> void:
+func build(root: Node3D) -> void:
+  if not _ready:
+    push_error("Ghost is not ready, cannot build")
+    return
+
   if not buildable_resource:
     push_error("BuildableResource is not set")
     return
@@ -106,13 +120,17 @@ func build() -> void:
     push_error("Cannot build without points")
     return
 
-  var building: Node3D = buildable_resource.instantiate()
+  if not root:
+    push_error("Root node is null, cannot build")
+    return
+
+  var building: Node3D = buildable_resource.scene.instantiate()
   if not building:
     push_error("Failed to instantiate buildable resource")
     return
 
+  root.add_child(building)
+
   building.name = buildable_resource.name
   building.global_transform.origin = Vector3(points[0])
   building.global_transform.basis = mesh_instance.global_transform.basis
-
-  owner.add_child(building)

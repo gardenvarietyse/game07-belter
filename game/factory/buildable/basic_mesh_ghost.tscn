@@ -1,10 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://bybnuq4f7uye1"]
+[gd_scene load_steps=3 format=3 uid="uid://bybnuq4f7uye1"]
+
+[ext_resource type="Script" uid="uid://b0qcxjc3x2o36" path="res://game/factory/buildable/basic_mesh_ghost.gd" id="1_mv262"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q8p51"]
 
 [node name="BasicMeshGhost" type="Node3D"]
+script = ExtResource("1_mv262")
+metadata/_custom_type_script = "uid://b0qcxjc3x2o36"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 
 [node name="Area3D" type="Area3D" parent="."]
 collision_layer = 64

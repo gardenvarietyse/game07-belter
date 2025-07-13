@@ -77,20 +77,21 @@ func build() -> void:
     buildables_root.name = OUTPUT_NODE_NAME
     owner.add_child(buildables_root)
 
-  if not buildable_resource.scene:
-    push_error("Buildable resource has no scene to instantiate")
-    return
+  # if not buildable_resource.scene:
+  #   push_error("Buildable resource has no scene to instantiate")
+  #   return
 
-  var building: Node3D = buildable_resource.scene.instantiate()
-  if not building:
-    push_error("Failed to instantiate buildable resource")
-    return
+  # var building: Node3D = buildable_resource.scene.instantiate()
+  # if not building:
+  #   push_error("Failed to instantiate buildable resource")
+  #   return
 
-  buildables_root.add_child(building)
+  builder_ghost.build(buildables_root)
+  # buildables_root.add_child(building)
 
-  building.global_transform.origin = Vector3(points[0])
-  # todo: temp until we have dedicated ghost nodes
-  building.global_transform.basis = builder_ghost.ghost_instance.global_transform.basis
+  # building.global_transform.origin = Vector3(points[0])
+  # # todo: temp until we have dedicated ghost nodes
+  # building.global_transform.basis = builder_ghost.ghost_instance.global_transform.basis
   set_state(BuilderState.INACTIVE)
 
 #
@@ -127,7 +128,7 @@ func create_ghost() -> void:
   builder_ghost.placement_valid.connect(placement_valid)
   builder_ghost.placement_invalid.connect(placement_invalid)
 
-  builder_ghost.create_ghost(BuilderGhost.GhostMode.MESH, buildable_resource.mesh, ghost_material)
+  builder_ghost.create_ghost(BuilderGhost.GhostMode.MESH, buildable_resource, ghost_material)
   
 func place_ghost() -> void:
   if not builder_ghost:
