@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="BuildableResource" load_steps=4 format=3 uid="uid://bri01plu2fp5b"]
 
-[ext_resource type="ArrayMesh" uid="uid://c0o1t85umqb18" path="res://game/machine/miner_v1.res" id="1_8anj4"]
+[ext_resource type="ArrayMesh" uid="uid://c0o1t85umqb18" path="res://game/machine/miner_v1/miner_v1.res" id="1_8anj4"]
 [ext_resource type="Script" uid="uid://cbnshf63sh55d" path="res://game/factory/buildable/buildable_resource.gd" id="1_n6tsb"]
-[ext_resource type="PackedScene" uid="uid://c1w4vbw4l3g0a" path="res://game/machine/prefab/miner_v1.tscn" id="2_wci8d"]
+[ext_resource type="PackedScene" uid="uid://c1w4vbw4l3g0a" path="res://game/machine/miner_v1/miner_v1.prefab.tscn" id="2_wci8d"]
 
 [resource]
 script = ExtResource("1_n6tsb")

@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://c1w4vbw4l3g0a"]
 
-[ext_resource type="Script" uid="uid://sws0pjnqmx6h" path="res://game/machine/machine.gd" id="1_yyhxc"]
-[ext_resource type="Resource" uid="uid://pn3j10lp42vw" path="res://game/machine/miner_v1.machine.tres" id="2_si6uv"]
-[ext_resource type="Material" uid="uid://bb7q58c4ecng8" path="res://game/machine/material/miner_v1.material.tres" id="3_2wf10"]
-[ext_resource type="ArrayMesh" uid="uid://c0o1t85umqb18" path="res://game/machine/miner_v1.res" id="4_88dkm"]
+[ext_resource type="Script" uid="uid://sws0pjnqmx6h" path="res://game/machine/machine.gd" id="1_vanwr"]
+[ext_resource type="Resource" uid="uid://pn3j10lp42vw" path="res://game/machine/miner_v1/miner_v1.machine.tres" id="2_qs2il"]
+[ext_resource type="Material" uid="uid://bb7q58c4ecng8" path="res://game/machine/miner_v1/miner_v1.material.tres" id="3_b7qok"]
+[ext_resource type="ArrayMesh" uid="uid://c0o1t85umqb18" path="res://game/machine/miner_v1/miner_v1.res" id="4_qj4x4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yyhxc"]
 size = Vector3(3.01489, 2.31116, 4.01099)
@@ -13,14 +13,14 @@ height = 1.49927
 radius = 0.2
 
 [node name="MinerV1" type="Node3D"]
-script = ExtResource("1_yyhxc")
-machine = ExtResource("2_si6uv")
+script = ExtResource("1_vanwr")
+machine = ExtResource("2_qs2il")
 metadata/_custom_type_script = "uid://sws0pjnqmx6h"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
-material_override = ExtResource("3_2wf10")
-mesh = ExtResource("4_88dkm")
+material_override = ExtResource("3_b7qok")
+mesh = ExtResource("4_qj4x4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 collision_layer = 8

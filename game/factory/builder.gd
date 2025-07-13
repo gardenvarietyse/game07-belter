@@ -67,7 +67,7 @@ func can_place() -> bool:
  
   return valid_placement
 
-func place_building() -> void:
+func build() -> void:
   if not can_place():
     return
 
@@ -88,9 +88,9 @@ func place_building() -> void:
 
   buildables_root.add_child(building)
 
-  # todo take pos from points[0]
-  building.global_transform.origin = Vector3(points[0]) # - buildable_resource.scene_offset
-
+  building.global_transform.origin = Vector3(points[0])
+  # todo: temp until we have dedicated ghost nodes
+  building.global_transform.basis = builder_ghost.ghost_instance.global_transform.basis
   set_state(BuilderState.INACTIVE)
 
 #
@@ -172,7 +172,7 @@ func _input(event: InputEvent) -> void:
   if event.is_action_pressed("player_build"):
     if state == BuilderState.INACTIVE:
       # todo: buildable picker ui
-      var miner: BuildableResource = load("res://game/factory/buildable/miner_v1.buildable.tres")
+      var miner: BuildableResource = load("res://game/machine/miner_v1/miner_v1.buildable.tres")
       set_buildable(miner)
 
     elif state == BuilderState.PLACING:
@@ -183,6 +183,12 @@ func _input(event: InputEvent) -> void:
     if key_event.is_pressed() and key_event.keycode == KEY_B:
       var belt: BuildableResource = load("res://game/factory/buildable/belt_v1.buildable.tres")
       set_buildable(belt)
+  elif event.is_action_pressed("wheel_down"):
+    if builder_ghost:
+      builder_ghost.rotate_ghost(true)
+  elif event.is_action_pressed("wheel_up"):
+    if builder_ghost:
+      builder_ghost.rotate_ghost(false)
 
   elif event.is_action_pressed("player_fire"):
-    place_building()
+    build()

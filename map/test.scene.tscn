@@ -23,7 +23,7 @@
 [ext_resource type="Script" uid="uid://oxorgv1ivkwb" path="res://game/factory/builder.gd" id="20_qw225"]
 [ext_resource type="Material" uid="uid://busjx0vhb3wd6" path="res://game/factory/buildable/build_ghost.material.tres" id="21_d52pl"]
 [ext_resource type="PackedScene" uid="uid://b50lkv1wqq73t" path="res://game/belt/prefab/belt.tscn" id="22_yxdr3"]
-[ext_resource type="PackedScene" uid="uid://c1w4vbw4l3g0a" path="res://game/machine/prefab/miner_v1.tscn" id="24_thfgo"]
+[ext_resource type="PackedScene" uid="uid://c1w4vbw4l3g0a" path="res://game/machine/miner_v1/miner_v1.prefab.tscn" id="24_thfgo"]
 [ext_resource type="PackedScene" uid="uid://dafkw51k3djy0" path="res://game/resource/pink_patch.tscn" id="25_5fywg"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]

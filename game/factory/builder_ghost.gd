@@ -8,8 +8,8 @@ enum GhostMode {
   SCENE_POINTS,
 }
 
-const GHOST_COLOR_VALID: Color = Color("#156ed47f")
-const GHOST_COLOR_INVALID: Color = Color("#d4156e7f")
+const GHOST_COLOR_VALID: Color = Color("#156ed49f")
+const GHOST_COLOR_INVALID: Color = Color("#d4156e9f")
 
 signal placement_valid
 signal placement_invalid
@@ -148,6 +148,7 @@ func update_ghost(points: Array[Vector3], offset: Vector3 = Vector3.ZERO) -> voi
       push_error("points must contain at least one point")
       return
 
+  offset = ghost_instance.global_transform.basis * offset
 
   if ghost_mode == GhostMode.SCENE_POINTS:
     if not "points" in ghost_instance:
@@ -169,6 +170,24 @@ func update_ghost(points: Array[Vector3], offset: Vector3 = Vector3.ZERO) -> voi
     push_error("Unknown GhostMode: %s" % str(ghost_mode))
     return
 
+  update_ghost_area()
+  update_placement_is_valid()
+
+func rotate_ghost(ccw: bool) -> void:
+  if not _ghost_ready:
+    push_error("Ghost is not ready, cannot rotate")
+    return
+
+  if ghost_mode == GhostMode.SCENE_POINTS:
+    push_error("Cannot rotate ghost in SCENE_POINTS mode")
+    return
+
+  if not ghost_instance:
+    push_error("Ghost instance is null, cannot rotate mesh")
+    return
+
+  var direction: float = 1 if ccw else -1
+  ghost_instance.global_transform.basis = Basis().rotated(Vector3.UP, PI / 2 * direction) * ghost_instance.global_transform.basis
   update_ghost_area()
   update_placement_is_valid()
 

@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bb7q58c4ecng8"]
 
-[ext_resource type="Texture2D" uid="uid://b6bjg6v7miaih" path="res://game/machine/material/miner_v1.png" id="1_26xcf"]
+[ext_resource type="Texture2D" uid="uid://b6bjg6v7miaih" path="res://game/machine/miner_v1/miner_v1.png" id="1_26xcf"]
 
 [resource]
 albedo_texture = ExtResource("1_26xcf")

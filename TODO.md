@@ -1,3 +1,14 @@
+# tech
+
+- buildable ghost prefabs
+
+  - takes points[], rotation
+  - build() func to instantiate
+
+- generate dynamic collision for belts based on length
+
+# game ideas
+
 - batteries?
 
   - zinc
@@ -5,5 +16,3 @@
   - battery slot on machines
 
 - later on power poles can connect to battery slots
-
-- generate dynamic collision for belts based on length
