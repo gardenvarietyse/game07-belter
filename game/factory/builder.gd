@@ -8,18 +8,13 @@ enum BuilderState {
 
 enum BuildablePlacement {
   SINGLE,
-  START_END,
-}
-
-enum PlacingPoint {
-  START,
-  END
+  MULTIPLE,
 }
 
 const OUTPUT_NODE_NAME: String = "buildables"
 
 var state: BuilderState = BuilderState.INACTIVE
-var placing_point: PlacingPoint = PlacingPoint.START
+var placing_point: int = 0
 var points: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 
 var valid_placement: bool = false
@@ -40,8 +35,9 @@ func set_state(new_state: BuilderState) -> void:
     })
 
     buildable_resource = null
-    placing_point = PlacingPoint.START
+    placing_point = 0
     valid_placement = false
+    points = [Vector3.ZERO, Vector3.ZERO]
 
     clear_ghost()
   elif state == BuilderState.PLACING:
@@ -152,16 +148,16 @@ func _physics_process(_delta: float) -> void:
     target_point.x = floor(target_point.x)
     target_point.z = floor(target_point.z)
     
-    if placing_point == PlacingPoint.START:
-      points[0] = target_point
-      points[1] = target_point
+    if placing_point == 0:
+      for i in range(points.size()):
+        points[i] = target_point
     else:
-      points[1] = target_point
+      points[placing_point] = target_point
       # confine to cardinal directions
-      if abs(points[1].x - points[0].x) > abs(points[1].z - points[0].z):
-        points[1].z = points[0].z
+      if abs(points[placing_point].x - points[placing_point - 1].x) > abs(points[placing_point].z - points[placing_point - 1].z):
+        points[placing_point].z = points[placing_point - 1].z
       else:
-        points[1].x = points[0].x
+        points[placing_point].x = points[placing_point - 1].x
 
 
     place_ghost()
@@ -195,16 +191,18 @@ func _input(event: InputEvent) -> void:
     if not buildable_resource:
       return
 
-    print("left click")
     if buildable_resource.placement == Builder.BuildablePlacement.SINGLE:
       build()
-    elif buildable_resource.placement == Builder.BuildablePlacement.START_END:
-      if placing_point == PlacingPoint.START:
-        print("start placed")
-        placing_point = PlacingPoint.END
+
+    elif buildable_resource.placement == Builder.BuildablePlacement.MULTIPLE:
+      if placing_point == 0:
+        placing_point = 1
       else:
-        print("end placed; building")
-        build()
+        if not Input.is_key_pressed(KEY_SHIFT) and points[placing_point - 1].distance_to(points[placing_point]) > 1.0:
+          build()
+        else:
+          placing_point += 1
+          points.append(points[placing_point - 1])
     else:
       push_error("Unknown BuildablePlacement: %s" % str(buildable_resource.placement))
 

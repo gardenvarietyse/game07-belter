@@ -115,7 +115,6 @@ func rotate_ghost(ccw: bool) -> void:
     return
 
   if ghost_mode == GhostMode.BELT:
-    push_error("Cannot rotate ghost in BELT mode")
     return
 
   if not ghost_instance:
