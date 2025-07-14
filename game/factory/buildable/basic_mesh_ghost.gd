@@ -106,7 +106,7 @@ func rotate_ghost(ccw: bool) -> void:
   update_ghost_area()
   update_placement_is_valid()
 
-func build(root: Node3D) -> void:
+func build(root: Node3D) -> Node3D:
   if not _ready:
     push_error("Ghost is not ready, cannot build")
     return
@@ -133,3 +133,5 @@ func build(root: Node3D) -> void:
   building.name = buildable_resource.name
   building.global_transform.origin = points[0]
   building.global_transform.basis = mesh_instance.global_transform.basis
+
+  return building

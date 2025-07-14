@@ -12,10 +12,15 @@ enum BuildablePlacement {
 }
 
 const OUTPUT_NODE_NAME: String = "buildables"
+const DISTANCE_FADE_MAX_DISTANCE: float = 4096.0
+
+@export var attachment_point_material: StandardMaterial3D = null
 
 var state: BuilderState = BuilderState.INACTIVE
 var placing_point: int = 0
 var points: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+
+var source_machine: Node3D = null
 
 var valid_placement: bool = false
 
@@ -39,6 +44,10 @@ func set_state(new_state: BuilderState) -> void:
     valid_placement = false
     points = [Vector3.ZERO, Vector3.ZERO]
 
+    if attachment_point_material:
+      attachment_point_material.distance_fade_min_distance = DISTANCE_FADE_MAX_DISTANCE
+      attachment_point_material.distance_fade_max_distance = DISTANCE_FADE_MAX_DISTANCE
+
     clear_ghost()
   elif state == BuilderState.PLACING:
     SignalBus.emit(Interactable.SET_MESSAGE, {
@@ -46,6 +55,9 @@ func set_state(new_state: BuilderState) -> void:
       "prio": 2,
     })
 
+    if attachment_point_material:
+      attachment_point_material.distance_fade_min_distance = abs(target_position.z) * 1.5
+      attachment_point_material.distance_fade_max_distance = 0.0
     create_ghost()
   else:
     push_error("Unknown BuilderState: %s" % str(state))
@@ -79,7 +91,14 @@ func build() -> void:
     buildables_root.name = OUTPUT_NODE_NAME
     owner.add_child(buildables_root)
 
-  builder_ghost.build(buildables_root)
+  var building: Node3D = builder_ghost.build(buildables_root)
+
+  if source_machine:
+    if not "target" in source_machine:
+      push_error("Source attachment point does not have a 'target' property")
+    else:
+      source_machine.set("target", building)
+
   set_state(BuilderState.INACTIVE)
 
 #
@@ -144,7 +163,21 @@ func _physics_process(_delta: float) -> void:
 
   if state == BuilderState.PLACING:
     show_ghost()
+
+    if placing_point == 0:
+      source_machine = null
+  
     var target_point: Vector3 = get_collision_point()
+
+    var collider = get_collider()
+    if collider is CollisionObject3D:
+      var collision_object: CollisionObject3D = collider as CollisionObject3D
+
+      # todo: handle input, output attachment points
+      if collision_object.collision_layer == PhysicsLayer.ATTACHMENT_POINT:
+        target_point = collider.global_transform.origin
+        target_point.y -= 1.0
+        source_machine = (collision_object.get_parent() as Node3D).get_parent() as Node3D
 
     target_point.x = floor(target_point.x)
     target_point.z = floor(target_point.z)

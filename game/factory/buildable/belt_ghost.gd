@@ -51,7 +51,7 @@ func rotate_ghost(_ccw: bool) -> void:
   # noop
   pass
 
-func build(root: Node3D) -> void:
+func build(root: Node3D) -> Node3D:
   if not _ready:
     push_error("Ghost is not ready, cannot build")
     return
@@ -77,3 +77,5 @@ func build(root: Node3D) -> void:
   root.add_child(belt_buildable)
 
   belt_buildable.name = buildable_resource.name
+
+  return belt_buildable

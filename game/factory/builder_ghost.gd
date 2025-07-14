@@ -90,7 +90,7 @@ func create_ghost(buildable: BuildableResource) -> void:
 
     ghost_instance.buildable_resource = buildable
     ghost_instance.visible = false
-    
+
     add_child(ghost_instance)
 
     ghost_instance.placement_valid.connect(on_placement_valid)
@@ -109,9 +109,15 @@ func update_ghost(points: Array[Vector3]) -> void:
     push_error("Ghost is not ready, cannot update points")
     return
 
+  if not ghost_instance:
+    push_error("Ghost instance is null, cannot update points")
+
   if points.size() < 1:
       push_error("points must contain at least one point")
       return
+
+  if ghost_instance.points == points:
+    return
 
   ghost_instance.points = points
 
@@ -129,22 +135,22 @@ func rotate_ghost(ccw: bool) -> void:
 
   ghost_instance.rotate_ghost(ccw)
 
-func build(root: Node3D) -> void:
+func build(root: Node3D) -> Node3D:
   if not _ghost_ready:
     push_error("Ghost is not ready, cannot build")
 
-    return
+    return null
 
   if not ghost_instance:
     push_error("Ghost instance is null, cannot build")
-    return
+    return null
 
   if not root:
     push_error("Root node is null, cannot build")
-    return
+    return null
 
-  if "build" in ghost_instance:
-    ghost_instance.build(root)
-  else:
-    ghost_instance.get_parent().remove_child(ghost_instance)
-    root.add_child(ghost_instance)
+  if not "build" in ghost_instance:
+    push_error("Ghost instance does not have a build method")
+    return null
+
+  return ghost_instance.build(root)

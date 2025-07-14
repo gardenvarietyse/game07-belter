@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://qdhhn2isa6yq"]
+
+[ext_resource type="Material" uid="uid://ulcbtgu086av" path="res://game/factory/buildable/attachment_point/attachment_point.material.tres" id="1_7mlsv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_aph12"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mlsv"]
+
+[node name="BeltAttachmentPoint" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+material_override = ExtResource("1_7mlsv")
+mesh = SubResource("BoxMesh_aph12")
+
+[node name="Area3D" type="Area3D" parent="." groups=["attachment_point"]]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+shape = SubResource("BoxShape3D_7mlsv")

@@ -1,10 +1,20 @@
+# bugs
+
+- belt attachment does not take rotation into account
+
 # tech
 
-- belt builder ghost scene with material etc
+- render belt items along a curve
+- some kind of diff system for belt item rendering
+
+- belt attachment: input/output type
+
+- belt ghost scene:
+
+  - implement dedicated BeltGhostRenderer
+  - fix valid placement detection
 
 - belt: use RefCounted over Node3D?
-
-- belt attachment points [input, output]
 
 - generate dynamic collision for belts based on length
   - StaticBody3D can have multiple collision shapes; consider one per segment
@@ -13,8 +23,12 @@
 
 - batteries?
 
+  - manganese dioxide (MnO2) -> mangostone
   - zinc
-  - manganese dioxide (MnO2)
+  - alkaline salt
+  - ratio mango zinc salt -> 2:1:1
   - battery slot on machines
+
+- alkaline salt + ?? = improved batteries
 
 - later on power poles can connect to battery slots

@@ -9,6 +9,7 @@ const BELT_CORNER_TIER1: PackedScene = preload("res://game/belt/prefab/belt_corn
 
 var belt: Belt
 var renderer_ready: bool = false
+var first_belt_piece: Node3D
 
 static func is_left_turn(segment_direction: Vector3, last_segment_direction: Vector3) -> bool:
   if segment_direction == last_segment_direction:
@@ -41,16 +42,17 @@ func create_belt_items() -> void:
       push_error("Item or its representation is null", item_data)
       continue
 
-    var item_instance: Node3D = item_data.item.representation.instantiate()
-    item_instance.position.x = 0.5
-    item_instance.position.y = 0.7
-    item_instance.position.z = - item_data.age
-    item_instance.add_to_group("belt_item")
-    add_child(item_instance)
+    var item_node: Node3D = item_data.item.representation.instantiate()
+    add_child(item_node)
+
+    var progress = item_data.age / belt.length
+    item_node.global_position = first_belt_piece.global_position + Vector3(0.5, 0.7, -progress * belt.length + 1.0)
+    item_node.add_to_group("belt_item")
+
 
     # var label_instance: Label3D = Label3D.new()
     # label_instance.text = "%d" % item_data.index
-    # label_instance.position = item_instance.position
+    # label_instance.position = item_node.position
     # label_instance.position.y += 1.5
     # label_instance.add_to_group("belt_label")
     # add_child(label_instance)
@@ -67,11 +69,12 @@ func update_items() -> void:
     create_belt_items()
   else:
     for i in range(belt.items.size()):
-      var item = belt.items[i]
-      var progress = item.age / belt.belt_length
+      var item_data = belt.items[i]
+      var progress = item_data.age / belt.length
 
-      var piece = item_nodes[i] as Node3D
-      piece.global_position.z = - progress * belt.belt_length
+      var item_node = item_nodes[i] as Node3D
+      item_node.global_position = first_belt_piece.global_position + Vector3(0.5, 0.7, -progress * belt.length + 1.0)
+#      item_node.global_position.z += -progress * belt.length
 
 func render_single_piece() -> void:
   if belt.points.size() == 0:
@@ -91,6 +94,8 @@ func render_single_piece() -> void:
   piece.global_position = Vector3(start)
 
 func update_belt_pieces() -> void:
+  first_belt_piece = null
+
   var belt_pieces = NodeTools.find_all(self, func(child): return child.is_in_group("belt_piece"))
   for belt_piece in belt_pieces:
     remove_child(belt_piece)
@@ -132,6 +137,9 @@ func update_belt_pieces() -> void:
     for j in range(segment_length):
       var is_corner: bool = starts_with_corner and j == 0
       var piece: Node3D = (BELT_CORNER_TIER1 if is_corner else BELT_TIER1).instantiate()
+
+      if not first_belt_piece:
+        first_belt_piece = piece
 
       if material_override:
         var piece_meshes: Array = NodeTools.find_all(piece, func(child): return child is MeshInstance3D)

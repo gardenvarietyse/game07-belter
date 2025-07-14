@@ -8,3 +8,4 @@ const BUILDABLE: int = 1 << 3
 const RESOURCE_PATCH: int = 1 << 4
 const INTERACTABLE: int = 1 << 5
 const BUILDER_GHOST: int = 1 << 6
+const ATTACHMENT_POINT: int = 1 << 7

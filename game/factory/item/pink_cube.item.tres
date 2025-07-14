@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_axhyg")
-id = "pink_cronch"
-name = "Pink Cronch"
+id = "pink_cube"
+name = "Pink Cube"
 representation = ExtResource("1_0wo48")
 metadata/_custom_type_script = "uid://wefdh4l5wc84"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=35 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -21,6 +21,7 @@
 [ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
 [ext_resource type="Script" uid="uid://bihowsdndph3u" path="res://code/character/ray_interactor.gd" id="18_thfgo"]
 [ext_resource type="Script" uid="uid://oxorgv1ivkwb" path="res://game/factory/builder.gd" id="20_qw225"]
+[ext_resource type="Material" uid="uid://ulcbtgu086av" path="res://game/factory/buildable/attachment_point/attachment_point.material.tres" id="22_atxdc"]
 [ext_resource type="PackedScene" uid="uid://dafkw51k3djy0" path="res://game/resource/pink_patch.tscn" id="25_5fywg"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
@@ -75,6 +76,11 @@ metadata/_custom_type_script = "uid://f2xbqgixx5jw"
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hf5nt"]
 radius = 0.4
 height = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_atxdc"]
+radius = 4.591
+height = 0.2
+is_hemisphere = true
 
 [node name="test" type="Node3D"]
 script = ExtResource("1_pot3r")
@@ -293,7 +299,7 @@ mesh = ExtResource("10_wig55")
 skeleton = NodePath("../..")
 
 [node name="player" type="CharacterBody3D" parent="." groups=["player"]]
-transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -4, 0, 0)
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 13, 0, 0)
 collision_layer = 2
 collision_mask = 13
 script = ExtResource("4_5y3ip")
@@ -319,36 +325,44 @@ metadata/_custom_type_script = "uid://bihowsdndph3u"
 
 [node name="Builder" type="RayCast3D" parent="player/MouseLook"]
 target_position = Vector3(0, 0, -10)
+collision_mask = 129
+collide_with_areas = true
 script = ExtResource("20_qw225")
+attachment_point_material = ExtResource("22_atxdc")
 metadata/_custom_type_script = "uid://oxorgv1ivkwb"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90175, 0)
 mesh = SubResource("CapsuleMesh_hf5nt")
 
-[node name="PinkPatch" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 0)
+[node name="PatchBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3115, 0, 0, 0, 0.346605, 0, 0, 0, 1.49311, 25.5871, -0.0289528, 2.09425)
+material_override = ExtResource("14_ojj0y")
+mesh = SubResource("SphereMesh_atxdc")
 
-[node name="PinkPatch2" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 0)
+[node name="PinkPatch" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, -2.73508, 0.0835326, -1.40261)
 
-[node name="PinkPatch3" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 3)
+[node name="PinkPatch2" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, -0.447624, 0.0835326, -1.40261)
 
-[node name="PinkPatch4" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 3)
+[node name="PinkPatch3" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, -2.73508, 0.0835326, 0.606617)
 
-[node name="PinkPatch5" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -3)
+[node name="PinkPatch4" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, -0.447624, 0.0835326, 0.606617)
 
-[node name="PinkPatch6" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
+[node name="PinkPatch5" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, -0.447624, 0.0835326, -3.41184)
 
-[node name="PinkPatch7" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 3)
+[node name="PinkPatch6" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, 1.83984, 0.0835326, -1.40261)
 
-[node name="PinkPatch8" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 6)
+[node name="PinkPatch7" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, 1.83984, 0.0835326, 0.606617)
 
-[node name="PinkPatch9" parent="." instance=ExtResource("25_5fywg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 6)
+[node name="PinkPatch8" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, 1.83984, 0.0835326, 2.61585)
+
+[node name="PinkPatch9" parent="PatchBase" instance=ExtResource("25_5fywg")]
+transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, -0.447624, 0.0835326, 2.61585)
