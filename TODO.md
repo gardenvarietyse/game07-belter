@@ -5,6 +5,9 @@
 # tech
 
 - render belt items along a curve
+
+  - can use Curve3D
+
 - some kind of diff system for belt item rendering
 
 - belt attachment: input/output type
