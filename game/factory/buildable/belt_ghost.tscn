@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://krr4g6dj8hx8"]
+
+[ext_resource type="Script" uid="uid://uuwvax1beiix" path="res://game/factory/buildable/belt_ghost.gd" id="1_5k2mj"]
+[ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/belt/belt.gd" id="1_bbx18"]
+[ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="2_v5brc"]
+[ext_resource type="Material" uid="uid://busjx0vhb3wd6" path="res://game/factory/buildable/build_ghost.material.tres" id="3_v5brc"]
+
+[node name="BeltGhost" type="Node3D"]
+script = ExtResource("1_5k2mj")
+metadata/_custom_type_script = "uid://uuwvax1beiix"
+
+[node name="Belt" type="Node3D" parent="."]
+script = ExtResource("1_bbx18")
+metadata/_custom_type_script = "uid://cxaet3e6qeps6"
+
+[node name="BeltRenderer" type="Node3D" parent="Belt"]
+script = ExtResource("2_v5brc")
+material_override = ExtResource("3_v5brc")
+metadata/_custom_type_script = "uid://ck54r48e05h8o"

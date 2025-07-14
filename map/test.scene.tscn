@@ -308,6 +308,7 @@ metadata/_custom_type_script = "uid://bmf8xo86gxljf"
 [node name="Camera3D" type="Camera3D" parent="player/MouseLook"]
 cull_mask = 15
 current = true
+fov = 60.0
 
 [node name="RayInteractor" type="RayCast3D" parent="player/MouseLook"]
 target_position = Vector3(0, 0, -2.5)

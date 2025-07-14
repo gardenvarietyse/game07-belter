@@ -70,8 +70,9 @@ func can_place() -> bool:
   return valid_placement
 
 func build() -> void:
-  # if not can_place():
-  #   return
+  if not can_place() and buildable_resource.placement == BuildablePlacement.SINGLE:
+    return
+
   var buildables_root: Node3D = owner.get_node_or_null(OUTPUT_NODE_NAME) as Node3D
   if not buildables_root:
     buildables_root = Node3D.new()
@@ -191,20 +192,21 @@ func _input(event: InputEvent) -> void:
     if not buildable_resource:
       return
 
-    if buildable_resource.placement == Builder.BuildablePlacement.SINGLE:
-      build()
+    match buildable_resource.placement:
+      Builder.BuildablePlacement.SINGLE:
+        build()
 
-    elif buildable_resource.placement == Builder.BuildablePlacement.MULTIPLE:
-      if placing_point == 0:
-        placing_point = 1
-      else:
-        if not Input.is_key_pressed(KEY_SHIFT) and points[placing_point - 1].distance_to(points[placing_point]) > 1.0:
-          build()
+      Builder.BuildablePlacement.MULTIPLE:
+        if placing_point == 0:
+          placing_point = 1
         else:
-          placing_point += 1
-          points.append(points[placing_point - 1])
-    else:
-      push_error("Unknown BuildablePlacement: %s" % str(buildable_resource.placement))
+          if not Input.is_key_pressed(KEY_SHIFT) and points[placing_point - 1].distance_to(points[placing_point]) > 1.0:
+            build()
+          else:
+            placing_point += 1
+            points.append(points[placing_point - 1])
+      _:
+        push_error("Unknown BuildablePlacement: %s" % str(buildable_resource.placement))
 
   elif event.is_action_pressed("player_rmb"):
     if state == BuilderState.PLACING:

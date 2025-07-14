@@ -7,7 +7,7 @@ enum GhostMode {
 }
 
 const BASIC_MESH_GHOST_SCENE: PackedScene = preload("res://game/factory/buildable/basic_mesh_ghost.tscn")
-const BELT_GHOST_SCENE: PackedScene = preload("res://game/belt/prefab/belt.tscn")
+const BELT_GHOST_SCENE: PackedScene = preload("res://game/factory/buildable/belt_ghost.tscn")
 
 signal placement_valid
 signal placement_invalid
@@ -83,14 +83,20 @@ func create_ghost(buildable: BuildableResource) -> void:
     ghost_instance.init()
 
   elif _ghost_mode == GhostMode.BELT:
-    ghost_instance = BELT_GHOST_SCENE.instantiate() as Belt
+    ghost_instance = BELT_GHOST_SCENE.instantiate() as BeltGhost
     if not ghost_instance:
       push_error("Failed to instantiate Belt ghost")
       return
 
-    ghost_instance.visible = true
-
+    ghost_instance.buildable_resource = buildable
+    ghost_instance.visible = false
+    
     add_child(ghost_instance)
+
+    ghost_instance.placement_valid.connect(on_placement_valid)
+    ghost_instance.placement_invalid.connect(on_placement_invalid)
+
+    ghost_instance.init()
 
   else:
     push_error("Unknown GhostMode: %s" % str(_ghost_mode))

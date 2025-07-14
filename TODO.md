@@ -7,6 +7,7 @@
 - belt attachment points [input, output]
 
 - generate dynamic collision for belts based on length
+  - StaticBody3D can have multiple collision shapes; consider one per segment
 
 # game ideas
 

@@ -5,6 +5,8 @@ extends Node3D
 const BELT_TIER1: PackedScene = preload("res://game/belt/prefab/belt_straight_tier1.tscn")
 const BELT_CORNER_TIER1: PackedScene = preload("res://game/belt/prefab/belt_corner_tier1.tscn")
 
+@export var material_override: Material = null
+
 var belt: Belt
 var renderer_ready: bool = false
 
@@ -81,6 +83,11 @@ func render_single_piece() -> void:
   piece.add_to_group("belt_piece")
   add_child(piece)
 
+  if material_override:
+    var piece_meshes: Array = NodeTools.find_all(piece, func(child): return child is MeshInstance3D)
+    for mesh in piece_meshes:
+      (mesh as MeshInstance3D).material_override = material_override
+
   piece.global_position = Vector3(start)
 
 func update_belt_pieces() -> void:
@@ -113,10 +120,8 @@ func update_belt_pieces() -> void:
     segment_direction.y = 0
 
     if segment_direction.x != 0 and segment_direction.x * last_segment_direction.x == -1:
-      push_error("Belt segments cannot connect in opposing directions")
       return
     if segment_direction.z != 0 and segment_direction.z * last_segment_direction.z == -1:
-      push_error("Belt segments cannot connect in opposing directions")
       return
 
     var same_direction: bool = segment_direction == last_segment_direction
@@ -127,6 +132,11 @@ func update_belt_pieces() -> void:
     for j in range(segment_length):
       var is_corner: bool = starts_with_corner and j == 0
       var piece: Node3D = (BELT_CORNER_TIER1 if is_corner else BELT_TIER1).instantiate()
+
+      if material_override:
+        var piece_meshes: Array = NodeTools.find_all(piece, func(child): return child is MeshInstance3D)
+        for mesh in piece_meshes:
+          (mesh as MeshInstance3D).material_override = material_override
 
       piece.add_to_group("belt_piece")
       add_child(piece)

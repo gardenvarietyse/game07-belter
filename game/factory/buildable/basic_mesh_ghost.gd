@@ -87,7 +87,6 @@ signal placement_invalid
 
 @export var points: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 @export var buildable_resource: BuildableResource
-@export var material: Material
 
 func rotate_ghost(ccw: bool) -> void:
   if not _ready:
