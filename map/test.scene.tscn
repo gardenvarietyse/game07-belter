@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=38 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -22,7 +22,10 @@
 [ext_resource type="Script" uid="uid://bihowsdndph3u" path="res://code/character/ray_interactor.gd" id="18_thfgo"]
 [ext_resource type="Script" uid="uid://oxorgv1ivkwb" path="res://game/factory/builder.gd" id="20_qw225"]
 [ext_resource type="Material" uid="uid://ulcbtgu086av" path="res://game/factory/buildable/attachment_point/attachment_point.material.tres" id="22_atxdc"]
+[ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/belt/belt.gd" id="24_yxdr3"]
+[ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="25_1wq3l"]
 [ext_resource type="PackedScene" uid="uid://dafkw51k3djy0" path="res://game/resource/pink_patch.tscn" id="25_5fywg"]
+[ext_resource type="Resource" uid="uid://dqw2kc40wnjjk" path="res://game/factory/item/pink_cube.item.tres" id="25_thfgo"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.175904, 0), 0.0, 0.0, 0, 0, Vector2(0.250602, 0.478321), 0.355496, 0.355496, 0, 0, Vector2(0.46747, 1), 0.0, 0.0, 0, 0, Vector2(0.624096, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -527,3 +530,17 @@ transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, 1.83984, 
 
 [node name="PinkPatch9" parent="PatchBase" instance=ExtResource("25_5fywg")]
 transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, -0.447624, 0.0835326, 2.61585)
+
+[node name="Belt2" type="Node3D" parent="."]
+script = ExtResource("24_yxdr3")
+points = Array[Vector3]([Vector3(0, 0, 0), Vector3(5, 0, 0), Vector3(5, 0, 5), Vector3(2, 0, 5), Vector3(2, 0, 9)])
+items = Array[Dictionary]([{
+"": null,
+"age": -0.6,
+"item": ExtResource("25_thfgo")
+}])
+metadata/_custom_type_script = "uid://cxaet3e6qeps6"
+
+[node name="BeltRenderer" type="Node3D" parent="Belt2"]
+script = ExtResource("25_1wq3l")
+metadata/_custom_type_script = "uid://ck54r48e05h8o"

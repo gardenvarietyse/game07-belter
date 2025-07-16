@@ -1,3 +1,4 @@
+@tool
 class_name Belt
 extends Node3D
 
@@ -31,7 +32,7 @@ var _length: float = -1.0
 
 var items_per_second: float = ITEMS_PER_MINUTE / 60.0
 # format: { item: ItemResource, age: float }
-var items: Array[Dictionary] = []
+@export var items: Array[Dictionary] = []
 
 static func make_belt(belt_points: Array[Vector3]) -> Belt:
   if belt_points.size() < 2:
@@ -120,6 +121,9 @@ func _ready() -> void:
   points_updated.emit()
 
 func _process(delta: float) -> void:
+  if Engine.is_editor_hint():
+    return
+
   if target and items.size() > 0 and items[items.size() - 1].age >= length:
     Factory.transfer_item(self, target)
 

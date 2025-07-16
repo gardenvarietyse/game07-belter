@@ -1,3 +1,5 @@
+@tool
+
 class_name BeltRenderer
 extends Node3D
 
@@ -10,6 +12,7 @@ const BELT_CORNER_TIER1: PackedScene = preload("res://game/belt/prefab/belt_corn
 var belt: Belt
 var renderer_ready: bool = false
 var first_belt_piece: Node3D
+var belt_curve: Curve3D = null
 
 static func is_left_turn(segment_direction: Vector3, last_segment_direction: Vector3) -> bool:
   if segment_direction == last_segment_direction:
@@ -39,7 +42,9 @@ func _process(_delta: float) -> void:
 func create_belt_items() -> void:
   for item_data in belt.items:
     if not item_data or not item_data.item.representation:
-      push_error("Item or its representation is null", item_data)
+      if not Engine.is_editor_hint():
+        push_error("Item or its representation is null", item_data)
+
       continue
 
     var item_node: Node3D = item_data.item.representation.instantiate()
@@ -74,7 +79,17 @@ func update_items() -> void:
 
       var item_node = item_nodes[i] as Node3D
       item_node.global_position = first_belt_piece.global_position + Vector3(0.5, 0.7, -progress * belt.length + 1.0)
-#      item_node.global_position.z += -progress * belt.length
+
+      if belt_curve:
+        item_node.global_position = belt_curve.sample_baked(progress * belt_curve.get_baked_length() + 1.0, true)
+
+func create_belt_curve() -> void:
+  belt_curve = Curve3D.new()
+
+  var belt_pieces = NodeTools.find_all(self, func(child): return child.is_in_group("belt_piece"))
+
+  for belt_piece in belt_pieces:
+    belt_curve.add_point(belt_piece.global_position + Vector3(0.5, 0.7, 0.0))
 
 func render_single_piece() -> void:
   if belt.points.size() == 0:
@@ -172,5 +187,6 @@ func update_belt_pieces() -> void:
 
     last_segment_direction = segment_direction
 
+  create_belt_curve()
   create_belt_items()
   renderer_ready = true
