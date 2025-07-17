@@ -39,5 +39,5 @@ collision_mask = 70
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.525177, 3.05243, 0.989453)
 shape = SubResource("CylinderShape3D_yyhxc")
 
-[node name="BeltAttachmentPoint" parent="." instance=ExtResource("5_qs2il")]
+[node name="attachment_output" parent="." instance=ExtResource("5_qs2il")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)

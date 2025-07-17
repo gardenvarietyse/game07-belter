@@ -4,15 +4,16 @@
 
 # tech
 
-- render belt items along a curve
-
-  - can use Curve3D
-  - point on corner piece needs control points extended 25% along forward axis
-  - point on piece after corner, same
+- break out item rendering into BeltItemRenderer
 
 - some kind of diff system for belt item rendering
 
 - belt attachment: input/output type
+- attachment class / api
+
+- attachment nodes on belts
+
+- hide connected attachments
 
 - belt ghost scene:
 

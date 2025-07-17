@@ -16,7 +16,19 @@ enum MachineState {
 @export var input_buffer: Array[ItemResource] = []
 @export var output_buffer: Array[ItemResource] = []
 
-@export var target: Node3D
+@export var target: Node3D:
+  get:
+    return _target
+  set(value):
+    # todo: attachment point api
+    var attachment_output: Node3D = $"attachment_output"
+
+    if attachment_output:
+      attachment_output.visible = false
+
+    _target = value
+
+var _target: Node3D
 
 func set_recipe(recipe: RecipeResource) -> void:
   if not recipe:
