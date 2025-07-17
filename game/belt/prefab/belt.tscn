@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://b50lkv1wqq73t"]
+[gd_scene load_steps=4 format=3 uid="uid://b50lkv1wqq73t"]
 
 [ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/belt/belt.gd" id="1_r5i15"]
 [ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="2_vnons"]
+[ext_resource type="Script" uid="uid://dfxgkpavtpf6m" path="res://game/belt/belt_item_renderer.gd" id="3_vnons"]
 
 [node name="Belt" type="Node3D"]
 script = ExtResource("1_r5i15")
@@ -10,3 +11,7 @@ metadata/_custom_type_script = "uid://cxaet3e6qeps6"
 [node name="BeltRenderer" type="Node3D" parent="."]
 script = ExtResource("2_vnons")
 metadata/_custom_type_script = "uid://ck54r48e05h8o"
+
+[node name="BeltItemRenderer" type="Node3D" parent="."]
+script = ExtResource("3_vnons")
+metadata/_custom_type_script = "uid://dfxgkpavtpf6m"

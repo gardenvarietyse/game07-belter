@@ -61,7 +61,7 @@ func build(root: Node3D) -> Node3D:
     return
 
   if points.size() < 1:
-    push_error("Cannot build without points")
+    push_error("Cannot build without >= 2 points")
     return
 
   if not root:

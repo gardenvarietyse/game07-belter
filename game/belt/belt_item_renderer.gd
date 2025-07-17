@@ -3,6 +3,8 @@
 class_name BeltItemRenderer
 extends Node3D
 
+const BELT_HEIGHT: float = 0.7
+
 var belt: Belt
 var renderer_ready: bool = false
 var belt_curve: Curve3D = null
@@ -66,12 +68,25 @@ func update_belt_items() -> void:
         item_node.global_position = belt_curve.sample_baked(progress * belt_curve.get_baked_length(), true)
 
 func create_belt_curve() -> void:
-  print("create belt curve??")
   belt_curve = Curve3D.new()
 
   # from parent for now
   var belt_pieces = NodeTools.find_all(get_parent(), func(child): return child.is_in_group("belt_piece"))
 
+  var first_piece = belt_pieces[0].get_node("root") as Node3D
+  var second_piece = belt_pieces[1].get_node("root") as Node3D
+  var start_direction = (second_piece.global_position - first_piece.global_position).normalized() * 0.5
+  start_direction.y -= BELT_HEIGHT
+
+  belt_curve.add_point(first_piece.global_position - start_direction)
+
   for belt_piece in belt_pieces:
     var root = belt_piece.get_node("root") as Node3D
     belt_curve.add_point(root.global_position + Vector3(0.0, 0.7, 0.0))
+
+  var second_to_last_piece = belt_pieces[belt_pieces.size() - 2].get_node("root") as Node3D
+  var last_piece = belt_pieces[belt_pieces.size() - 1].get_node("root") as Node3D
+  var end_direction = (last_piece.global_position - second_to_last_piece.global_position).normalized() * 0.5
+  end_direction.y += BELT_HEIGHT
+
+  belt_curve.add_point(last_piece.global_position + end_direction)

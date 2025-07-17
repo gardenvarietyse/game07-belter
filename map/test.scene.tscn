@@ -537,7 +537,7 @@ script = ExtResource("24_yxdr3")
 points = Array[Vector3]([Vector3(0, 0, 0), Vector3(5, 0, 0), Vector3(5, 0, 5), Vector3(2, 0, 5), Vector3(2, 0, 9)])
 items = Array[Dictionary]([{
 "": null,
-"age": 0.0,
+"age": 0.58,
 "item": ExtResource("25_thfgo")
 }])
 metadata/_custom_type_script = "uid://cxaet3e6qeps6"
