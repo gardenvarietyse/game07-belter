@@ -1,12 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://qdhhn2isa6yq"]
+[gd_scene load_steps=5 format=3 uid="uid://qdhhn2isa6yq"]
 
 [ext_resource type="Material" uid="uid://ulcbtgu086av" path="res://game/factory/buildable/attachment_point/attachment_point.material.tres" id="1_7mlsv"]
+[ext_resource type="Script" uid="uid://dwdafh0vlnmjj" path="res://game/factory/buildable/attachment_point/attachment_point.gd" id="1_aph12"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_aph12"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7mlsv"]
 
 [node name="BeltAttachmentPoint" type="Node3D"]
+script = ExtResource("1_aph12")
+metadata/_custom_type_script = "uid://dwdafh0vlnmjj"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)

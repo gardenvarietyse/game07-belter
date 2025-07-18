@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://bdks4jtvrl2jm"]
+[gd_scene load_steps=29 format=3 uid="uid://bdks4jtvrl2jm"]
 
 [ext_resource type="Material" uid="uid://dsk50egqgdt7d" path="res://map/material/green.material.tres" id="1_e2ydu"]
 [ext_resource type="Script" uid="uid://cv14uh80gawue" path="res://map/DayNightCycle.gd" id="1_fijog"]
@@ -10,23 +10,14 @@
 [ext_resource type="Script" uid="uid://bta1hjqnqrw3n" path="res://code/character/character_controller.gd" id="4_5y3ip"]
 [ext_resource type="Script" uid="uid://bmf8xo86gxljf" path="res://code/character/mouselook.gd" id="5_hf5nt"]
 [ext_resource type="Script" uid="uid://f2xbqgixx5jw" path="res://code/character/character_controller_settings.gd" id="5_pf4ab"]
-[ext_resource type="ArrayMesh" uid="uid://s3myymqf3jv1" path="res://game/belt/belt_mesh_belt_straight_1m.res" id="7_pf4ab"]
-[ext_resource type="Material" uid="uid://opce1q8db1n5" path="res://game/belt/material/belt_frame.material.tres" id="7_y2gqy"]
-[ext_resource type="ArrayMesh" uid="uid://cvdl0pi0bjn2v" path="res://game/belt/belt_mesh_belt_right_1m.res" id="8_pdtrp"]
 [ext_resource type="Material" uid="uid://c0m4a2gnns0ib" path="res://game/belt/material/belt_top.material.tres" id="9_1mk5u"]
-[ext_resource type="ArrayMesh" uid="uid://bjctmqitdv2ng" path="res://game/belt/belt_mesh_belt_top_right_1m.res" id="9_kq5cn"]
 [ext_resource type="FontFile" uid="uid://dv1uumie4xqgc" path="res://ui/Daydream.ttf" id="10_5fywg"]
-[ext_resource type="ArrayMesh" uid="uid://7h13ignvdrjq" path="res://game/belt/belt_mesh_belt_top_straight_1m.res" id="10_wig55"]
 [ext_resource type="Script" uid="uid://b53fm0vvgbhds" path="res://game/belt/material/belt_animator.gd" id="11_wig55"]
 [ext_resource type="Material" uid="uid://coxnkd03tm05e" path="res://map/material/red.material.tres" id="14_ojj0y"]
 [ext_resource type="Script" uid="uid://bihowsdndph3u" path="res://code/character/ray_interactor.gd" id="18_thfgo"]
 [ext_resource type="Script" uid="uid://oxorgv1ivkwb" path="res://game/factory/builder.gd" id="20_qw225"]
 [ext_resource type="Material" uid="uid://ulcbtgu086av" path="res://game/factory/buildable/attachment_point/attachment_point.material.tres" id="22_atxdc"]
-[ext_resource type="Script" uid="uid://cxaet3e6qeps6" path="res://game/belt/belt.gd" id="24_yxdr3"]
-[ext_resource type="Script" uid="uid://ck54r48e05h8o" path="res://game/belt/belt_renderer.gd" id="25_1wq3l"]
 [ext_resource type="PackedScene" uid="uid://dafkw51k3djy0" path="res://game/resource/pink_patch.tscn" id="25_5fywg"]
-[ext_resource type="Resource" uid="uid://dqw2kc40wnjjk" path="res://game/factory/item/pink_cube.item.tres" id="25_thfgo"]
-[ext_resource type="Script" uid="uid://dfxgkpavtpf6m" path="res://game/belt/belt_item_renderer.gd" id="27_thfgo"]
 
 [sub_resource type="Curve" id="Curve_2u3vr"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.175904, 0), 0.0, 0.0, 0, 0, Vector2(0.250602, 0.478321), 0.355496, 0.355496, 0, 0, Vector2(0.46747, 1), 0.0, 0.0, 0, 0, Vector2(0.624096, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -52,9 +43,6 @@ size = Vector3(500, 1, 500)
 
 [sub_resource type="BoxMesh" id="BoxMesh_cobcw"]
 size = Vector3(500, 10, 500)
-
-[sub_resource type="BoxMesh" id="BoxMesh_kq5cn"]
-size = Vector3(11, 1, 11)
 
 [sub_resource type="Resource" id="Resource_y2gqy"]
 script = ExtResource("5_pf4ab")
@@ -214,255 +202,6 @@ text = "E"
 font = ExtResource("10_5fywg")
 font_size = 320
 
-[node name="belt_test" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, 0)
-
-[node name="marker" type="MeshInstance3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.329394, -1.5)
-material_override = ExtResource("14_ojj0y")
-mesh = SubResource("BoxMesh_kq5cn")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_000" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 3)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_000"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_000/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_000/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_001" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_001"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_001/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_001/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_corner_1m_000" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 1)
-
-[node name="root" type="Node3D" parent="belt_test/belt_corner_1m_000"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_corner_1m_000/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("8_pdtrp")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_corner_1m_000/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("9_kq5cn")
-skeleton = NodePath("../..")
-
-[node name="belt_corner_1m_002" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
-
-[node name="root" type="Node3D" parent="belt_test/belt_corner_1m_002"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_corner_1m_002/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("8_pdtrp")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_corner_1m_002/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("9_kq5cn")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_002" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_002"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_002/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_002/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_010" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_010"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_010/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_010/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_011" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -4)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_011"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_011/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_011/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_003" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 1)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_003"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_003/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_003/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_004" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_004"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_004/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_004/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_005" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_005"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_005/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_005/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_corner_1m_001" type="Node3D" parent="belt_test"]
-transform = Transform3D(4.32743e-08, 0, -1, 0, 1, 0, -0.99, 0, -4.37114e-08, -1, 0, 1)
-
-[node name="root" type="Node3D" parent="belt_test/belt_corner_1m_001"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_corner_1m_001/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("8_pdtrp")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_corner_1m_001/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("9_kq5cn")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_006" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_006"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_006/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_006/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_007" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_007"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_007/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_007/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_008" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -2)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_008"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_008/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_008/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
-[node name="belt_1m_009" type="Node3D" parent="belt_test"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3)
-
-[node name="root" type="Node3D" parent="belt_test/belt_1m_009"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
-
-[node name="frame" type="MeshInstance3D" parent="belt_test/belt_1m_009/root"]
-material_override = ExtResource("7_y2gqy")
-mesh = ExtResource("7_pf4ab")
-skeleton = NodePath("../..")
-
-[node name="belt" type="MeshInstance3D" parent="belt_test/belt_1m_009/root"]
-material_override = ExtResource("9_1mk5u")
-mesh = ExtResource("10_wig55")
-skeleton = NodePath("../..")
-
 [node name="player" type="CharacterBody3D" parent="." groups=["player"]]
 transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 13, 0, 0)
 collision_layer = 2
@@ -531,21 +270,3 @@ transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, 1.83984, 
 
 [node name="PinkPatch9" parent="PatchBase" instance=ExtResource("25_5fywg")]
 transform = Transform3D(0.762487, 0, 0, 0, 2.88513, 0, 0, 0, 0.669743, -0.447624, 0.0835326, 2.61585)
-
-[node name="Belt2" type="Node3D" parent="."]
-script = ExtResource("24_yxdr3")
-points = Array[Vector3]([Vector3(0, 0, 0), Vector3(5, 0, 0), Vector3(5, 0, 5), Vector3(2, 0, 5), Vector3(2, 0, 9)])
-items = Array[Dictionary]([{
-"": null,
-"age": 0.58,
-"item": ExtResource("25_thfgo")
-}])
-metadata/_custom_type_script = "uid://cxaet3e6qeps6"
-
-[node name="BeltRenderer" type="Node3D" parent="Belt2"]
-script = ExtResource("25_1wq3l")
-metadata/_custom_type_script = "uid://ck54r48e05h8o"
-
-[node name="BeltItemRenderer" type="Node3D" parent="Belt2"]
-script = ExtResource("27_thfgo")
-metadata/_custom_type_script = "uid://dfxgkpavtpf6m"

@@ -4,7 +4,7 @@
 
 # tech
 
-- break out item rendering into BeltItemRenderer
+- animated machines
 
 - some kind of diff system for belt item rendering
 
