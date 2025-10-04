@@ -1,0 +1,8 @@
+<Project Sdk="Godot.NET.Sdk/4.4.1">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <CodeAnalysisRuleSet>x:\project\godot\game07-belter\.vscode\ruleset.xml</CodeAnalysisRuleSet>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>game07belter</RootNamespace>
+  </PropertyGroup>
+</Project>

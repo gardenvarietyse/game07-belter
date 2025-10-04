@@ -36,8 +36,6 @@ func set_recipe(recipe: RecipeResource) -> void:
     return
   
   machine.recipe = recipe
-  # todo: startup time
-  state = MachineState.WORKING
 
 #
 # item transfer
